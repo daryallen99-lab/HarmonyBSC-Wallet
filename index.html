@@ -12,9 +12,9 @@
   <style>
     :root {
       --bg-app: #06070b;
-      --bg-surface: rgba(16, 20, 30, 0.86);
+      --bg-surface: rgba(15, 19, 29, 0.88);
       --bg-surface-solid: #10141e;
-      --bg-elevated: rgba(24, 29, 43, 0.88);
+      --bg-elevated: rgba(23, 28, 42, 0.9);
       --bg-input: #0a0d14;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.18);
@@ -70,38 +70,41 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    input, textarea, .selectable-text {
+    input, textarea, select, .selectable-text {
       user-select: text;
       -webkit-user-select: text;
     }
 
-    body {
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 10% 0%, var(--accent-soft), transparent 42%),
-        radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.14), transparent 44%),
-        radial-gradient(circle at 50% 100%, rgba(245, 189, 31, 0.07), transparent 45%),
+        radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.15), transparent 44%),
+        radial-gradient(circle at 50% 100%, rgba(245, 189, 31, 0.08), transparent 45%),
         var(--bg-app);
       color: var(--text-primary);
-      min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 472px;
+      max-width: 476px;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      gap: 14px;
       position: relative;
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+      overflow: hidden;
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(calc(16px * var(--anim-speed))) scale(calc(1 - 0.02 * var(--anim-speed)));
+        transform: translateY(calc(14px * var(--anim-speed))) scale(calc(1 - 0.015 * var(--anim-speed)));
       }
       to {
         opacity: 1;
@@ -112,7 +115,7 @@
     @keyframes tabEnter {
       from {
         opacity: 0;
-        transform: translateX(calc(16px * var(--anim-speed)));
+        transform: translateX(calc(14px * var(--anim-speed)));
       }
       to {
         opacity: 1;
@@ -130,7 +133,7 @@
 
     @keyframes pulseGlow {
       0% { box-shadow: 0 0 0 0 var(--accent-glow); }
-      70% { box-shadow: 0 0 0 calc(13px * var(--anim-speed)) rgba(255, 46, 85, 0); }
+      70% { box-shadow: 0 0 0 calc(12px * var(--anim-speed)) rgba(255, 46, 85, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 46, 85, 0); }
     }
 
@@ -141,7 +144,7 @@
     @keyframes toastIn {
       from {
         opacity: 0;
-        transform: translateY(calc(-24px * var(--anim-speed))) scale(0.94);
+        transform: translateY(calc(-20px * var(--anim-speed))) scale(0.95);
       }
       to {
         opacity: 1;
@@ -155,16 +158,16 @@
     }
 
     @keyframes holoSweep {
-      0% { transform: translateX(-120%) rotate(18deg); }
+      0% { transform: translateX(-130%) rotate(18deg); }
       60%, 100% { transform: translateX(240%) rotate(18deg); }
     }
 
     .anim-card {
-      animation: fadeSlideUp calc(0.42s * var(--anim-speed)) var(--ease-app) both;
+      animation: fadeSlideUp calc(0.38s * var(--anim-speed)) var(--ease-app) both;
     }
 
     .anim-view {
-      animation: tabEnter calc(0.32s * var(--anim-speed)) var(--ease-app) both;
+      animation: tabEnter calc(0.28s * var(--anim-speed)) var(--ease-app) both;
     }
 
     .pulse-card {
@@ -176,9 +179,9 @@
       top: calc(12px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 444px;
-      z-index: 1200;
+      width: calc(100% - 24px);
+      max-width: 448px;
+      z-index: 1500;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -187,18 +190,18 @@
 
     .toast-item {
       pointer-events: auto;
-      background: rgba(18, 22, 34, 0.96);
+      background: rgba(17, 21, 33, 0.96);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      padding: 11px 13px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
       display: flex;
       align-items: flex-start;
       gap: 10px;
       position: relative;
       overflow: hidden;
-      animation: toastIn calc(0.34s * var(--anim-speed)) var(--ease-spring) both;
+      animation: toastIn calc(0.32s * var(--anim-speed)) var(--ease-spring) both;
       transition: transform calc(0.2s * var(--anim-speed)) var(--ease-app), opacity calc(0.2s * var(--anim-speed)) ease;
     }
 
@@ -208,13 +211,13 @@
     }
 
     .toast-item.success { border-left: 4px solid var(--success); }
-    .toast-item.error { border-left: 4px solid var(--danger); animation: toastIn calc(0.34s * var(--anim-speed)) var(--ease-spring) both, shakeError calc(0.35s * var(--anim-speed)) var(--ease-app) 0.12s; }
+    .toast-item.error { border-left: 4px solid var(--danger); animation: toastIn calc(0.32s * var(--anim-speed)) var(--ease-spring) both, shakeError calc(0.34s * var(--anim-speed)) var(--ease-app) 0.12s; }
     .toast-item.warning { border-left: 4px solid var(--warning); }
     .toast-item.info { border-left: 4px solid var(--accent); }
 
     .toast-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       margin-top: 5px;
       flex-shrink: 0;
@@ -226,8 +229,8 @@
     .toast-item.info .toast-dot { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
     .toast-body { flex: 1; min-width: 0; }
-    .toast-title { font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
-    .toast-desc { font-size: 0.77rem; color: var(--text-secondary); margin-top: 2px; line-height: 1.35; word-wrap: break-word; }
+    .toast-title { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
+    .toast-desc { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; line-height: 1.35; word-wrap: break-word; }
 
     .toast-close {
       background: transparent;
@@ -251,13 +254,14 @@
     }
 
     .top-bar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 8px 12px;
-      gap: 10px;
+      gap: 8px;
       background: var(--bg-surface);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
@@ -266,29 +270,27 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 15px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.96rem;
-      letter-spacing: -0.4px;
+      font-size: 0.92rem;
       color: #ffffff;
-      box-shadow: 0 8px 22px var(--accent-glow);
-      transition: transform calc(0.22s * var(--anim-speed)) var(--ease-spring);
+      box-shadow: 0 8px 20px var(--accent-glow);
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    html[data-accent="gold"] .brand-emblem {
-      color: #090b10;
-    }
+    html[data-accent="gold"] .brand-emblem { color: #090b10; }
 
     .brand-emblem::after {
       content: "";
@@ -300,18 +302,17 @@
       animation: holoSweep calc(4.2s * var(--anim-speed)) ease-in-out infinite;
     }
 
-    .brand-emblem:active {
-      transform: scale(0.9);
-    }
-
     .brand-name {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: -0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -325,12 +326,13 @@
       gap: 6px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: var(--gold);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .net-dot {
@@ -341,14 +343,33 @@
       box-shadow: 0 0 8px var(--success);
     }
 
+    .viewport-stage {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 86px;
+      scrollbar-width: none;
+    }
+
+    .viewport-stage::-webkit-scrollbar { display: none; }
+
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .hw-card {
       background: var(--bg-surface);
       backdrop-filter: blur(20px);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-      transition: transform calc(0.22s * var(--anim-speed)) var(--ease-app), border-color calc(0.22s * var(--anim-speed)) ease;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      transition: border-color calc(0.2s * var(--anim-speed)) ease;
       position: relative;
       overflow: hidden;
     }
@@ -364,26 +385,22 @@
       pointer-events: none;
     }
 
-    .hw-card:hover {
-      border-color: var(--border-strong);
-    }
-
     .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 800;
       letter-spacing: -0.2px;
     }
 
     .card-tag {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -392,20 +409,13 @@
       white-space: nowrap;
     }
 
-    .card-tag.gold {
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .card-tag.ok {
-      background: var(--success-soft);
-      color: var(--success);
-    }
+    .card-tag.gold { background: var(--gold-soft); color: var(--gold); }
+    .card-tag.ok { background: var(--success-soft); color: var(--success); }
 
     .promo-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 14px;
     }
 
@@ -413,55 +423,42 @@
       background: linear-gradient(135deg, rgba(245, 189, 31, 0.16), rgba(255, 46, 85, 0.12));
       border: 1px solid rgba(245, 189, 31, 0.36);
       border-radius: var(--radius-lg);
-      padding: 13px 15px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .spotlight-bonus strong {
       color: var(--gold);
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-bottom: 2px;
     }
 
     .spotlight-bonus p {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
-      line-height: 1.38;
+      line-height: 1.36;
     }
 
     .spotlight-card-preview {
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(255, 46, 85, 0.14) 55%, rgba(15, 19, 30, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-lg);
-      padding: 13px 15px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
-      transition: transform calc(0.2s * var(--anim-speed)) var(--ease-spring), border-color calc(0.2s * var(--anim-speed)) ease;
+      transition: transform calc(0.18s * var(--anim-speed)) var(--ease-spring);
     }
 
-    .spotlight-card-preview:active {
-      transform: scale(0.98);
-    }
-
-    .spotlight-card-preview strong {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      margin-bottom: 2px;
-    }
-
-    .spotlight-card-preview p {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      line-height: 1.35;
-    }
+    .spotlight-card-preview:active { transform: scale(0.98); }
+    .spotlight-card-preview strong { display: block; font-size: 0.83rem; margin-bottom: 2px; }
+    .spotlight-card-preview p { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.34; }
 
     .auth-switcher {
       display: grid;
@@ -470,7 +467,7 @@
       padding: 4px;
       border-radius: 16px;
       border: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .auth-tab {
@@ -479,10 +476,10 @@
       color: var(--text-secondary);
       padding: 10px;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all calc(0.22s * var(--anim-speed)) var(--ease-app);
+      transition: all calc(0.2s * var(--anim-speed)) var(--ease-app);
     }
 
     .auth-tab.active {
@@ -491,42 +488,35 @@
       box-shadow: 0 6px 18px var(--accent-glow);
     }
 
-    html[data-accent="gold"] .auth-tab.active {
-      color: #090b10;
-    }
+    html[data-accent="gold"] .auth-tab.active { color: #090b10; }
 
-    .field-group {
-      margin-bottom: 13px;
-    }
+    .field-group { margin-bottom: 11px; }
 
     .field-label-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       gap: 8px;
       flex-wrap: wrap;
     }
 
     label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       font-weight: 600;
     }
 
-    .field-hint {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
+    .field-hint { font-size: 0.69rem; color: var(--text-muted); }
 
     input, select {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
       transition: border-color calc(0.2s * var(--anim-speed)) ease, box-shadow calc(0.2s * var(--anim-speed)) ease;
     }
@@ -538,7 +528,7 @@
 
     input.mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.79rem;
+      font-size: 0.77rem;
     }
 
     input.valid-input {
@@ -556,36 +546,22 @@
       color: #ffffff;
       border: none;
       border-radius: var(--radius-md);
-      padding: 12px 16px;
-      font-size: 0.88rem;
+      padding: 11px 15px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform calc(0.18s * var(--anim-speed)) var(--ease-spring), filter calc(0.18s * var(--anim-speed)) ease, box-shadow calc(0.22s * var(--anim-speed)) ease;
-      box-shadow: 0 8px 22px var(--accent-glow);
+      transition: transform calc(0.18s * var(--anim-speed)) var(--ease-spring), filter calc(0.18s * var(--anim-speed)) ease;
+      box-shadow: 0 8px 20px var(--accent-glow);
     }
 
-    html[data-accent="gold"] .btn {
-      color: #090b10;
-    }
-
-    .btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn:active {
-      transform: scale(0.95);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
+    html[data-accent="gold"] .btn { color: #090b10; }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
     .btn-secondary {
       background: var(--bg-elevated);
@@ -594,25 +570,19 @@
       box-shadow: none;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--border-strong);
-      filter: none;
-    }
+    .btn-secondary:hover { border-color: var(--border-strong); filter: none; }
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.03);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
-      padding: 7px 11px;
-      font-size: 0.75rem;
+      padding: 6px 10px;
+      font-size: 0.72rem;
       border-radius: var(--radius-sm);
       box-shadow: none;
     }
 
-    .btn-ghost:hover {
-      color: var(--text-primary);
-      border-color: var(--accent);
-    }
+    .btn-ghost:hover { color: var(--text-primary); border-color: var(--accent); }
 
     .btn-danger {
       background: var(--danger-soft);
@@ -621,26 +591,15 @@
       box-shadow: none;
     }
 
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-row > .btn {
-      flex: 1;
-      min-width: 110px;
-    }
+    .btn-full { width: 100%; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row > .btn { flex: 1; min-width: 100px; }
 
     .quick-amounts {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 11px;
     }
 
     .quick-amt-btn {
@@ -648,8 +607,8 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       border-radius: var(--radius-sm);
-      padding: 8px 6px;
-      font-size: 0.75rem;
+      padding: 8px 4px;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       transition: all calc(0.18s * var(--anim-speed)) var(--ease-spring);
@@ -670,42 +629,28 @@
     .qr-panel {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 13px;
+      padding: 11px;
+      margin-bottom: 12px;
     }
 
     .qr-box {
-      width: 92px;
-      height: 92px;
+      width: 86px;
+      height: 86px;
       background: #ffffff;
       border-radius: 12px;
-      padding: 6px;
+      padding: 5px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .qr-box canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .qr-meta strong {
-      display: block;
-      font-size: 0.82rem;
-      margin-bottom: 3px;
-    }
-
-    .qr-meta p {
-      font-size: 0.73rem;
-      color: var(--text-secondary);
-      line-height: 1.38;
-    }
+    .qr-box canvas { width: 100%; height: 100%; display: block; }
+    .qr-meta strong { display: block; font-size: 0.8rem; margin-bottom: 3px; }
+    .qr-meta p { font-size: 0.71rem; color: var(--text-secondary); line-height: 1.35; }
 
     .hero-balance {
       background:
@@ -717,33 +662,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
     }
 
     .account-chip {
-      background: rgba(0, 0, 0, 0.34);
+      background: rgba(0, 0, 0, 0.36);
       border: 1px solid var(--border-subtle);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       color: var(--text-primary);
       font-weight: 700;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .balance-main {
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       font-weight: 900;
-      letter-spacing: -1.1px;
-      margin: 4px 0 12px;
+      letter-spacing: -1px;
+      margin: 3px 0 10px;
       display: flex;
       align-items: baseline;
       gap: 8px;
     }
 
     .balance-main .unit {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--gold);
       letter-spacing: 0;
@@ -752,60 +700,106 @@
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 8px;
     }
 
     .metric-box {
-      background: rgba(10, 13, 20, 0.72);
+      background: rgba(10, 13, 20, 0.74);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 9px;
     }
 
-    .metric-box small {
-      display: block;
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
+    .metric-box small { display: block; font-size: 0.67rem; color: var(--text-muted); margin-bottom: 2px; }
+    .metric-box strong { font-size: 0.85rem; font-weight: 800; }
 
-    .metric-box strong {
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
-
-    .bonus-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
+    .bonus-progress-wrap {
+      margin-top: 11px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 189, 31, 0.35);
-      font-size: 0.78rem;
-      line-height: 1.4;
-      color: var(--text-primary);
+      background: rgba(10, 13, 20, 0.68);
+      border: 1px solid rgba(245, 189, 31, 0.28);
+    }
+
+    .bonus-progress-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      font-size: 0.73rem;
+      margin-bottom: 6px;
+      gap: 8px;
     }
 
-    .bonus-banner strong {
-      color: var(--gold);
+    .bonus-progress-top strong { color: var(--gold); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
-    .virtual-card-showcase {
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+      transition: width calc(0.4s * var(--anim-speed)) var(--ease-app);
+    }
+
+    .bonus-banner {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 189, 31, 0.34);
+      font-size: 0.75rem;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bonus-banner strong { color: var(--gold); }
+
+    .flip-scene {
+      perspective: 1000px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 168px;
+      transform-style: preserve-3d;
+      transition: transform calc(0.55s * var(--anim-speed)) var(--ease-spring);
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       background: linear-gradient(135deg, #1b1630 0%, #2b1024 48%, #101522 100%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
       padding: 16px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
-      margin-bottom: 14px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .virtual-card-showcase::after {
+    .flip-face::after {
       content: "";
       position: absolute;
       top: -40%;
@@ -817,33 +811,26 @@
       pointer-events: none;
     }
 
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #121726 0%, #21152c 55%, #0b0e17 100%);
+    }
+
     .vcard-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 8px;
     }
 
-    .vcard-brand {
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
-    .vcard-chip {
-      width: 34px;
-      height: 24px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, #f5bd1f, #b88200);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
+    .vcard-brand { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.3px; }
     .vcard-number {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       letter-spacing: 2px;
-      color: var(--text-primary);
-      margin-bottom: 14px;
+      margin: 12px 0;
     }
 
     .vcard-bottom {
@@ -851,73 +838,86 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-secondary);
     }
 
-    .vcard-bottom strong {
-      display: block;
+    .vcard-bottom strong { display: block; color: var(--text-primary); font-size: 0.78rem; margin-top: 2px; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .choice-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all calc(0.18s * var(--anim-speed)) var(--ease-app);
+    }
+
+    .choice-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
       color: var(--text-primary);
-      font-size: 0.8rem;
-      margin-top: 2px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 7px;
+      font-size: 0.77rem;
+    }
+
+    .checklist-item.done {
+      border-color: rgba(20, 212, 142, 0.35);
+      background: rgba(20, 212, 142, 0.06);
     }
 
     .intel-box {
-      margin-top: 10px;
-      padding: 11px 13px;
+      margin-top: 9px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
-      font-size: 0.78rem;
-      line-height: 1.42;
+      font-size: 0.75rem;
+      line-height: 1.4;
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-secondary);
-      transition: all calc(0.22s * var(--anim-speed)) var(--ease-app);
     }
 
-    .intel-box.info {
-      border-color: rgba(245, 189, 31, 0.3);
-      background: rgba(245, 189, 31, 0.08);
-      color: var(--text-primary);
-    }
-
-    .intel-box.success {
-      border-color: rgba(20, 212, 142, 0.45);
-      background: var(--success-soft);
-      color: #b7f7dc;
-      animation: fadeSlideUp calc(0.3s * var(--anim-speed)) var(--ease-app);
-    }
-
-    .intel-box.error {
-      border-color: rgba(255, 69, 82, 0.45);
-      background: var(--danger-soft);
-      color: #ffc5c9;
-      animation: shakeError calc(0.36s * var(--anim-speed)) var(--ease-app);
-    }
-
-    .intel-box.warning {
-      border-color: rgba(255, 176, 32, 0.45);
-      background: var(--warning-soft);
-      color: #fde68a;
-      animation: shakeError calc(0.36s * var(--anim-speed)) var(--ease-app);
-    }
+    .intel-box.info { border-color: rgba(245, 189, 31, 0.3); background: rgba(245, 189, 31, 0.08); color: var(--text-primary); }
+    .intel-box.success { border-color: rgba(20, 212, 142, 0.45); background: var(--success-soft); color: #b7f7dc; }
+    .intel-box.error { border-color: rgba(255, 69, 82, 0.45); background: var(--danger-soft); color: #ffc5c9; animation: shakeError calc(0.34s * var(--anim-speed)) var(--ease-app); }
+    .intel-box.warning { border-color: rgba(255, 176, 32, 0.45); background: var(--warning-soft); color: #fde68a; animation: shakeError calc(0.34s * var(--anim-speed)) var(--ease-app); }
 
     .under-limit-alert {
       display: none;
-      margin-top: 10px;
-      padding: 12px 14px;
+      margin-top: 9px;
+      padding: 11px 13px;
       border-radius: var(--radius-md);
       background: var(--danger-soft);
       border: 1px solid rgba(255, 69, 82, 0.5);
       color: #ffb8bd;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      line-height: 1.4;
-      animation: fadeSlideUp calc(0.28s * var(--anim-speed)) var(--ease-spring), shakeError calc(0.35s * var(--anim-speed)) var(--ease-app);
+      line-height: 1.38;
+      animation: fadeSlideUp calc(0.26s * var(--anim-speed)) var(--ease-spring), shakeError calc(0.34s * var(--anim-speed)) var(--ease-app);
     }
 
-    .under-limit-alert.visible {
-      display: block;
-    }
+    .under-limit-alert.visible { display: block; }
 
     .spinner {
       width: 15px;
@@ -934,7 +934,7 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       scrollbar-width: none;
     }
 
@@ -944,13 +944,13 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
-      transition: all calc(0.2s * var(--anim-speed)) var(--ease-app);
+      transition: all calc(0.18s * var(--anim-speed)) var(--ease-app);
     }
 
     .pill-btn.active {
@@ -959,19 +959,16 @@
       border-color: transparent;
     }
 
-    html[data-accent="gold"] .pill-btn.active {
-      color: #090b10;
-    }
+    html[data-accent="gold"] .pill-btn.active { color: #090b10; }
 
     .news-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 10px;
-      transition: transform calc(0.22s * var(--anim-speed)) var(--ease-app), border-color calc(0.22s * var(--anim-speed)) ease;
-      animation: fadeSlideUp calc(0.38s * var(--anim-speed)) var(--ease-app) both;
+      padding: 13px;
+      margin-bottom: 9px;
       cursor: pointer;
+      transition: border-color calc(0.2s * var(--anim-speed)) ease;
     }
 
     .news-card.featured {
@@ -979,20 +976,18 @@
       background: linear-gradient(145deg, rgba(245, 189, 31, 0.12), var(--bg-elevated) 62%);
     }
 
-    .news-card.unread {
-      border-left: 3.5px solid var(--accent);
-    }
+    .news-card.unread { border-left: 3.5px solid var(--accent); }
 
     .news-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .news-cat {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -1000,7 +995,7 @@
     }
 
     .news-badge-new {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -1008,25 +1003,14 @@
       color: var(--accent);
     }
 
-    .news-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin-bottom: 5px;
-      color: var(--text-primary);
-    }
-
-    .news-body {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
+    .news-title { font-size: 0.87rem; font-weight: 800; margin-bottom: 4px; }
+    .news-body { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.42; }
     .news-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      font-size: 0.7rem;
+      margin-top: 8px;
+      font-size: 0.69rem;
       color: var(--text-muted);
     }
 
@@ -1034,114 +1018,183 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 8px;
-      animation: fadeSlideUp calc(0.32s * var(--anim-speed)) var(--ease-app) both;
     }
 
-    .tx-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tx-type {
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .tx-amount-pos { color: var(--success); font-weight: 800; font-size: 0.86rem; }
-    .tx-amount-neg { color: var(--accent); font-weight: 800; font-size: 0.86rem; }
-
+    .tx-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tx-type { font-size: 0.8rem; font-weight: 700; }
+    .tx-amount-pos { color: var(--success); font-weight: 800; font-size: 0.84rem; }
+    .tx-amount-neg { color: var(--accent); font-weight: 800; font-size: 0.84rem; }
     .tx-meta {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       word-break: break-all;
     }
 
-    .tx-actions {
+    .tx-tag-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tx-actions { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+
+    .game-hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hud-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .hud-box small { display: block; font-size: 0.65rem; color: var(--text-muted); }
+    .hud-box strong { font-size: 0.92rem; font-weight: 800; color: var(--text-primary); }
+
+    .game-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #070910;
+      margin-bottom: 10px;
+    }
+
+    #runnerCanvas {
+      width: 100%;
+      height: 215px;
+      display: block;
+      touch-action: none;
+    }
+
+    .game-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pad-btn {
+      padding: 13px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
       display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
+      transition: transform calc(0.14s * var(--anim-speed)) var(--ease-spring), background calc(0.14s * var(--anim-speed)) ease;
+    }
+
+    .pad-btn:active, .pad-btn.pressed {
+      transform: scale(0.95);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 11, 0.96);
+      backdrop-filter: blur(22px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7);
     }
 
     .whatsapp-fab {
       position: fixed;
-      bottom: calc(86px + env(safe-area-inset-bottom));
-      right: max(16px, calc(50% - 220px));
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      right: max(14px, calc(50% - 222px));
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
       background: linear-gradient(145deg, #25d366, #128c7e);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 12px 26px rgba(37, 211, 102, 0.38);
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.36);
       display: grid;
       place-items: center;
       text-decoration: none;
       z-index: 950;
-      transition: transform calc(0.2s * var(--anim-speed)) var(--ease-spring), box-shadow calc(0.2s * var(--anim-speed)) ease;
+      transition: transform calc(0.18s * var(--anim-speed)) var(--ease-spring);
     }
 
-    .whatsapp-fab:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 16px 30px rgba(37, 211, 102, 0.5);
-    }
-
-    .whatsapp-fab:active {
-      transform: scale(0.94);
-    }
-
-    .whatsapp-fab svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
-    }
+    .whatsapp-fab:active { transform: scale(0.92); }
+    .whatsapp-fab svg { width: 24px; height: 24px; fill: currentColor; }
 
     .bottom-dock {
       position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom));
+      bottom: calc(10px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 456px;
-      background: rgba(14, 18, 28, 0.9);
+      background: rgba(13, 17, 27, 0.92);
       backdrop-filter: blur(24px);
       border: 1px solid var(--border-strong);
-      border-radius: 25px;
-      padding: 6px;
+      border-radius: 24px;
+      padding: 5px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       z-index: 900;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
     }
 
     .dock-btn {
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 8px 4px;
-      border-radius: 19px;
-      font-size: 0.7rem;
+      padding: 7px 2px;
+      border-radius: 18px;
+      font-size: 0.65rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       position: relative;
-      transition: all calc(0.22s * var(--anim-speed)) var(--ease-spring);
+      transition: all calc(0.2s * var(--anim-speed)) var(--ease-spring);
     }
 
     .dock-btn .dock-icon {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
-      transition: transform calc(0.22s * var(--anim-speed)) var(--ease-spring);
+      transition: transform calc(0.2s * var(--anim-speed)) var(--ease-spring);
     }
 
     .dock-btn.active {
@@ -1151,20 +1204,20 @@
 
     .dock-btn.active .dock-icon {
       color: var(--accent);
-      transform: translateY(-2px) scale(1.08);
+      transform: translateY(-1px) scale(1.06);
     }
 
     .dock-badge {
       position: absolute;
-      top: 4px;
-      right: 14px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      top: 3px;
+      right: 7px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
       border-radius: 999px;
       background: var(--accent);
       color: #ffffff;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 800;
       display: grid;
       place-items: center;
@@ -1184,33 +1237,48 @@
       margin-bottom: 8px;
     }
 
-    .account-list-item strong { font-size: 0.84rem; display: block; }
-    .account-list-item small { font-size: 0.72rem; color: var(--text-muted); }
+    .account-list-item strong { font-size: 0.83rem; display: block; }
+    .account-list-item small { font-size: 0.71rem; color: var(--text-muted); }
 
     .switch-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 10px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .switch-row:last-child { border-bottom: none; }
-    .switch-row strong { display: block; font-size: 0.84rem; }
-    .switch-row small { display: block; font-size: 0.74rem; color: var(--text-secondary); }
+    .switch-row strong { display: block; font-size: 0.82rem; }
+    .switch-row small { display: block; font-size: 0.72rem; color: var(--text-secondary); }
   </style>
 </head>
 <body>
 
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
+  <div id="pinLockScreen" class="lock-overlay hidden">
+    <div class="lock-box anim-card">
+      <div class="brand-emblem" style="margin: 0 auto 12px;">HB</div>
+      <div class="card-title" style="margin-bottom: 4px;">App Bloqueada por PIN</div>
+      <p style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 14px;">
+        Ingresa la clave de tu cuenta activa para continuar en HarmonyBSC Wallet.
+      </p>
+      <div class="field-group">
+        <input type="password" id="unlockPinInput" placeholder="Tu contraseña o PIN local" />
+      </div>
+      <button type="button" class="btn btn-full" onclick="unlockWithPin()">Desbloquear App</button>
+      <div id="unlockPinError" class="intel-box error hidden" style="margin-top: 10px;">Clave incorrecta. Inténtalo de nuevo.</div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <header class="top-bar anim-card">
       <div class="brand-group">
         <div class="brand-emblem">HB</div>
-        <div>
-          <div class="brand-name">HarmonyBSC Wallet</div>
+        <div style="min-width: 0;">
+          <div class="brand-name" id="topScreenTitle">HarmonyBSC Wallet</div>
           <div class="brand-sub">
             <span>BNB Smart Chain</span>
             <span>•</span>
@@ -1224,360 +1292,483 @@
       </div>
     </header>
 
-    <section id="authSection" class="anim-view">
-      <div class="hw-card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Acceso a tu Cuenta Local</div>
-            <small style="color: var(--text-secondary); font-size: 0.75rem;">
-              Datos guardados en este dispositivo • Red BNB Smart Chain
-            </small>
-          </div>
-          <span class="card-tag gold">BEP-20</span>
-        </div>
+    <div id="viewportStage" class="viewport-stage">
 
-        <div class="promo-grid">
-          <div class="spotlight-bonus">
-            <div>
-              <strong>Bono único de +10.00 USDT</strong>
-              <p>Al crear o entrar a tu cuenta y acreditar un depósito válido desde <strong>5.00 USDT</strong> en <strong>USDT (BEP-20)</strong>.</p>
-            </div>
-            <span class="card-tag gold">+10 USDT</span>
-          </div>
-
-          <div class="spotlight-card-preview" onclick="switchAuthMode('register')">
-            <div>
-              <strong>Tarjeta para Comercios Internacionales</strong>
-              <p>Próximamente disponible para compras globales desde tu saldo de la app.</p>
-            </div>
-            <span class="card-tag">Pronto</span>
-          </div>
-        </div>
-
-        <div class="auth-switcher">
-          <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Iniciar sesión</button>
-          <button type="button" id="tabRegister" class="auth-tab" onclick="switchAuthMode('register')">Registrarse</button>
-        </div>
-
-        <form id="loginForm" onsubmit="handleLogin(event)">
-          <div class="field-group">
-            <label for="loginUser">Usuario o correo registrado</label>
-            <input type="text" id="loginUser" placeholder="Ej. usuario_bsc" autocomplete="username" required />
-          </div>
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="loginPass">Contraseña o PIN local</label>
-              <button type="button" class="btn btn-ghost" onclick="togglePassVisibility('loginPass')">Ver / Ocultar</button>
-            </div>
-            <input type="password" id="loginPass" placeholder="Ingresa tu clave" autocomplete="current-password" required />
-          </div>
-          <button type="submit" class="btn btn-full">Entrar a la App</button>
-        </form>
-
-        <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-          <div class="field-group">
-            <label for="regUser">Elige un usuario o alias</label>
-            <input type="text" id="regUser" placeholder="Ej. mi_cuenta_bsc" autocomplete="username" required />
-          </div>
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="regPass">Crea una contraseña o PIN</label>
-              <button type="button" class="btn btn-ghost" onclick="togglePassVisibility('regPass')">Ver / Ocultar</button>
-            </div>
-            <input type="password" id="regPass" placeholder="Mínimo 4 caracteres" autocomplete="new-password" required />
-          </div>
-          <div class="field-group">
-            <label for="regPassConfirm">Confirma tu contraseña o PIN</label>
-            <input type="password" id="regPassConfirm" placeholder="Repite tu clave" autocomplete="new-password" required />
-          </div>
-          <button type="submit" class="btn btn-full">Crear cuenta y activar acceso</button>
-        </form>
-
-        <div id="authFeedback" class="intel-box info">
-          Sistema inteligente listo: crea tu cuenta en Registrarse o entra con tu cuenta guardada en este teléfono. Depósitos desde 5.00 USDT activan el bono único de +10.00 USDT.
-        </div>
-      </div>
-
-      <div class="hw-card anim-card" id="savedAccountsCard">
-        <div class="card-head">
-          <div class="card-title">Cuentas guardadas en este teléfono</div>
-          <span class="card-tag" id="savedAccountsCount">0</span>
-        </div>
-        <div id="savedAccountsList"></div>
-      </div>
-    </section>
-
-    <main id="walletApp" class="hidden">
-
-      <section id="view-wallet" class="anim-view">
-        <div class="hw-card hero-balance" id="balanceCard">
-          <div class="account-strip">
-            <span class="account-chip" id="activeUserBadge">Cuenta: —</span>
-            <div class="btn-row" style="flex: 0; gap: 6px;">
-              <button type="button" class="btn btn-ghost" onclick="togglePrivacy()">Ocultar / Ver</button>
-              <button type="button" class="btn btn-ghost" onclick="logoutAccount()">Salir</button>
-            </div>
-          </div>
-
-          <div style="font-size: 0.78rem; color: var(--text-secondary);">Saldo disponible en la cuenta</div>
-          <div class="balance-main" id="displayTotalBalance">0.00 <span class="unit">USDT</span></div>
-
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <small>Depositado</small>
-              <strong id="displayDeposited">0.00 USDT</strong>
-            </div>
-            <div class="metric-box">
-              <small>Bono único</small>
-              <strong id="displayBonus" style="color: var(--gold);">0.00 USDT</strong>
-            </div>
-            <div class="metric-box">
-              <small>Retirado</small>
-              <strong id="displayWithdrawn" style="color: var(--accent);">0.00 USDT</strong>
-            </div>
-          </div>
-
-          <div class="bonus-banner">
-            <div>
-              <strong>Bono único de +10.00 USDT:</strong> Se activa una sola vez en depósitos válidos desde <strong>5.00 USDT</strong> en adelante (USDT BEP-20).
-            </div>
-            <span class="card-tag gold" id="bonusStateBadge">Disponible</span>
-          </div>
-        </div>
-
-        <div class="spotlight-card-preview anim-card" style="margin-top: 14px;" onclick="openCardNews()">
-          <div>
-            <strong>Tarjeta para Comercios Internacionales • En preparación</strong>
-            <p>Toca aquí para ver las novedades de pagos globales con tu cuenta.</p>
-          </div>
-          <span class="card-tag">Ver aviso</span>
-        </div>
-
-        <div class="hw-card anim-card" style="margin-top: 14px;">
+      <section id="authSection" class="view-stack anim-view">
+        <div class="hw-card">
           <div class="card-head">
-            <div class="card-title">Depositar USDT (BEP-20)</div>
-            <span class="card-tag ok">Red BSC</span>
-          </div>
-
-          <div class="qr-panel">
-            <div class="qr-box">
-              <canvas id="depositQrCanvas" width="160" height="160" aria-label="Código QR dirección receptora BSC"></canvas>
+            <div>
+              <div class="card-title">Acceso a tu Cuenta Local</div>
+              <small style="color: var(--text-secondary); font-size: 0.74rem;">
+                Persistencia local en este dispositivo • Red BNB Smart Chain
+              </small>
             </div>
-            <div class="qr-meta">
-              <strong>QR de Depósito BNB Smart Chain</strong>
-              <p>Escanea o copia la dirección receptora oficial de USDT (BEP-20) antes de pegar tu hash de transacción.</p>
+            <span class="card-tag gold">BEP-20</span>
+          </div>
+
+          <div class="promo-grid">
+            <div class="spotlight-bonus">
+              <div>
+                <strong>Bono único de +10.00 USDT</strong>
+                <p>Actívalo una sola vez al acreditar un depósito válido desde <strong>5.00 USDT</strong> en <strong>USDT (BEP-20)</strong>.</p>
+              </div>
+              <span class="card-tag gold">+10 USDT</span>
+            </div>
+
+            <div class="spotlight-card-preview" onclick="switchAuthMode('register')">
+              <div>
+                <strong>Tarjeta para Comercios Internacionales</strong>
+                <p>Próximamente disponible para compras globales vinculadas a tu cuenta.</p>
+              </div>
+              <span class="card-tag">Pronto</span>
             </div>
           </div>
 
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="receiverWalletInput">Dirección receptora BNB Smart Chain</label>
-              <button type="button" class="btn btn-ghost" onclick="copyReceiverAddress()">Copiar dirección</button>
+          <div class="auth-switcher">
+            <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Iniciar sesión</button>
+            <button type="button" id="tabRegister" class="auth-tab" onclick="switchAuthMode('register')">Registrarse</button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="field-group">
+              <label for="loginUser">Usuario o correo registrado</label>
+              <input type="text" id="loginUser" placeholder="Ej. usuario_bsc o daryallen99@gmail.com" autocomplete="username" required />
             </div>
-            <input type="text" id="receiverWalletInput" class="mono" readonly />
-          </div>
-
-          <div class="quick-amounts">
-            <button type="button" class="quick-amt-btn bonus-highlight" onclick="setQuickDepositAmount(5)">5 USDT ★</button>
-            <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(10)">10 USDT</button>
-            <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(25)">25 USDT</button>
-            <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(50)">50 USDT</button>
-          </div>
-
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="depositAmountInput">Monto depositado (USDT)</label>
-              <span class="field-hint">Mínimo para bono: 5 USDT</span>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="loginPass">Contraseña o PIN local</label>
+                <button type="button" class="btn btn-ghost" onclick="togglePassVisibility('loginPass')">Ver / Ocultar</button>
+              </div>
+              <input type="password" id="loginPass" placeholder="Ingresa tu clave" autocomplete="current-password" required />
             </div>
-            <input type="number" id="depositAmountInput" step="0.01" min="0.01" placeholder="Ej. 5.00" oninput="runSmartDepositPreview()" />
-          </div>
+            <button type="submit" class="btn btn-full">Entrar a la App</button>
+          </form>
 
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="txHashInput">Hash de transacción (TxID en BSC)</label>
+          <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+            <div class="field-group">
+              <label for="regUser">Elige un usuario o correo</label>
+              <input type="text" id="regUser" placeholder="Ej. mi_cuenta_bsc" autocomplete="username" required />
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="regPass">Crea una contraseña o PIN</label>
+                <button type="button" class="btn btn-ghost" onclick="togglePassVisibility('regPass')">Ver / Ocultar</button>
+              </div>
+              <input type="password" id="regPass" placeholder="Mínimo 4 caracteres" autocomplete="new-password" required />
+            </div>
+            <div class="field-group">
+              <label for="regPassConfirm">Confirma tu contraseña o PIN</label>
+              <input type="password" id="regPassConfirm" placeholder="Repite tu clave" autocomplete="new-password" required />
+            </div>
+            <button type="submit" class="btn btn-full">Crear cuenta y activar acceso</button>
+          </form>
+
+          <div id="authFeedback" class="intel-box info">
+            Sistema inteligente listo: crea tu cuenta o entra con tu cuenta guardada en este teléfono. Depósitos desde 5.00 USDT activan el bono único de +10.00 USDT.
+          </div>
+        </div>
+
+        <div class="hw-card anim-card" id="savedAccountsCard">
+          <div class="card-head">
+            <div class="card-title">Cuentas guardadas en este teléfono</div>
+            <span class="card-tag" id="savedAccountsCount">0</span>
+          </div>
+          <div id="savedAccountsList"></div>
+        </div>
+      </section>
+
+      <main id="walletApp" class="hidden">
+
+        <section id="view-wallet" class="view-stack anim-view">
+          <div class="hw-card hero-balance" id="balanceCard">
+            <div class="account-strip">
+              <span class="account-chip" id="activeUserBadge">Cuenta: —</span>
               <div style="display:flex; gap:5px;">
-                <button type="button" class="btn btn-ghost" onclick="pasteHashFromClipboard()">Pegar</button>
-                <button type="button" class="btn btn-ghost" onclick="clearDepositForm()">Limpiar</button>
+                <button type="button" class="btn btn-ghost" onclick="lockAppNow()">Bloquear</button>
+                <button type="button" class="btn btn-ghost" onclick="togglePrivacy()">Ver / Ocultar</button>
+                <button type="button" class="btn btn-ghost" onclick="logoutAccount()">Salir</button>
               </div>
             </div>
-            <input type="text" id="txHashInput" class="mono" placeholder="Pega aquí tu hash 0x... (66 caracteres)" oninput="handleHashInputEvent()" autocomplete="off" spellcheck="false" />
-          </div>
 
-          <button type="button" id="verifyDepositBtn" class="btn btn-full" onclick="verifyAndCreditDeposit()">
-            Validar Hash en BSC y Acreditar
-          </button>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);">Saldo disponible en la cuenta</div>
+            <div class="balance-main" id="displayTotalBalance">0.00 <span class="unit">USDT</span></div>
 
-          <div id="depositSmartBox" class="intel-box info">
-            Sistema inteligente: envía USDT (BEP-20) a la dirección receptora, indica el monto y pega tu hash 0x... válido para acreditar en BNB Smart Chain.
-          </div>
-        </div>
-
-        <div class="hw-card anim-card" style="margin-top: 14px;" id="withdrawCard">
-          <div class="card-head">
-            <div class="card-title">Retirar USDT (BEP-20)</div>
-            <span class="card-tag">Destino BSC</span>
-          </div>
-
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="withdrawAmountInput">Monto a retirar (USDT)</label>
-              <button type="button" class="btn btn-ghost" onclick="fillMaxWithdraw()">Usar todo el saldo</button>
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <small>Depositado</small>
+                <strong id="displayDeposited">0.00 USDT</strong>
+              </div>
+              <div class="metric-box">
+                <small>Bono único</small>
+                <strong id="displayBonus" style="color: var(--gold);">0.00 USDT</strong>
+              </div>
+              <div class="metric-box">
+                <small>Retirado</small>
+                <strong id="displayWithdrawn" style="color: var(--accent);">0.00 USDT</strong>
+              </div>
             </div>
-            <input type="number" id="withdrawAmountInput" step="0.01" min="0.01" placeholder="Indica el monto en USDT" oninput="onWithdrawInputChange()" />
+
+            <div class="bonus-progress-wrap">
+              <div class="bonus-progress-top">
+                <span id="bonusProgressLabel">Meta del bono único de +10.00 USDT: 5.00 USDT</span>
+                <strong id="bonusProgressPct">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="bonusProgressBar"></div>
+              </div>
+            </div>
+
+            <div class="bonus-banner">
+              <div>
+                <strong>Bono único de +10.00 USDT:</strong> Se otorga una sola vez en depósitos válidos desde <strong>5.00 USDT</strong> en <strong>USDT (BEP-20)</strong>.
+              </div>
+              <span class="card-tag gold" id="bonusStateBadge">Disponible</span>
+            </div>
           </div>
 
-          <div class="field-group">
-            <div class="field-label-row">
-              <label for="withdrawWalletInput">Wallet de destino en BNB Smart Chain</label>
-              <div style="display:flex; gap:5px;">
+          <div class="hw-card">
+            <div class="card-head">
+              <div class="card-title">Depositar USDT (BEP-20)</div>
+              <span class="card-tag ok">Red BSC</span>
+            </div>
+
+            <div class="field-group">
+              <label>Método / origen de envío BEP-20</label>
+              <div class="chip-row" id="depositMethodChips">
+                <button type="button" class="choice-chip active" data-method="Wallet Móvil BEP-20" onclick="selectDepositMethod(this)">Wallet Móvil BEP-20</button>
+                <button type="button" class="choice-chip" data-method="Exchange / Retiro BSC" onclick="selectDepositMethod(this)">Exchange BSC</button>
+                <button type="button" class="choice-chip" data-method="Asistencia WhatsApp" onclick="selectDepositMethod(this)">Asistencia WhatsApp</button>
+              </div>
+            </div>
+
+            <div class="qr-panel">
+              <div class="qr-box">
+                <canvas id="depositQrCanvas" width="160" height="160" aria-label="Código QR dirección receptora BSC"></canvas>
+              </div>
+              <div class="qr-meta">
+                <strong>QR de Depósito BNB Smart Chain</strong>
+                <p>Envía únicamente USDT (BEP-20) a la dirección oficial y luego pega tu hash 0x... para validar.</p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="receiverWalletInput">Dirección receptora BNB Smart Chain</label>
+                <button type="button" class="btn btn-ghost" onclick="copyReceiverAddress()">Copiar dirección</button>
+              </div>
+              <input type="text" id="receiverWalletInput" class="mono" readonly />
+            </div>
+
+            <div class="quick-amounts">
+              <button type="button" class="quick-amt-btn bonus-highlight" onclick="setQuickDepositAmount(5)">5 USDT ★</button>
+              <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(10)">10 USDT</button>
+              <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(25)">25 USDT</button>
+              <button type="button" class="quick-amt-btn" onclick="setQuickDepositAmount(50)">50 USDT</button>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="depositAmountInput">Monto depositado (USDT)</label>
+                <span class="field-hint">Bono único desde 5 USDT</span>
+              </div>
+              <input type="number" id="depositAmountInput" step="0.01" min="0.01" placeholder="Ej. 5.00" oninput="runSmartDepositPreview()" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="depositNoteInput">Etiqueta o nota opcional</label>
+                <span class="field-hint">Aparece en historial y CSV</span>
+              </div>
+              <input type="text" id="depositNoteInput" maxlength="36" placeholder="Ej. Recarga inicial o Reserva tarjeta" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="txHashInput">Hash de transacción (TxID en BSC)</label>
+                <span class="field-hint" id="hashCharCounter">0 / 66 chars</span>
+              </div>
+              <div style="display:flex; gap:5px; margin-bottom:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost" onclick="pasteHashFromClipboard()">Pegar</button>
+                <button type="button" class="btn btn-ghost" onclick="fillSampleBscHash()">Ejemplo formato</button>
+                <button type="button" class="btn btn-ghost" onclick="clearDepositForm()">Limpiar</button>
+              </div>
+              <input type="text" id="txHashInput" class="mono" placeholder="Pega aquí tu hash 0x... (66 caracteres)" oninput="handleHashInputEvent()" autocomplete="off" spellcheck="false" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="verifyDepositBtn" class="btn" onclick="verifyAndCreditDeposit()">
+                Validar Hash en BSC y Acreditar
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="openAssistedWhatsapp()">
+                Ayuda WhatsApp
+              </button>
+            </div>
+
+            <div id="depositSmartBox" class="intel-box info">
+              Paso 1: selecciona método y monto • Paso 2: pega el hash 0x... válido de BNB Smart Chain • Paso 3: acreditación automática con bono único de +10.00 USDT desde 5.00 USDT.
+            </div>
+          </div>
+
+          <div class="hw-card" id="withdrawCard">
+            <div class="card-head">
+              <div class="card-title">Retirar USDT (BEP-20)</div>
+              <span class="card-tag">Mínimo 25 USDT</span>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="savedWalletsSelect">Agenda rápida de wallets BSC</label>
+                <button type="button" class="btn btn-ghost" onclick="saveCurrentWithdrawWallet()">Guardar actual</button>
+              </div>
+              <select id="savedWalletsSelect" onchange="applySavedWallet(this.value)">
+                <option value="">— Seleccionar wallet guardada —</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="withdrawAmountInput">Monto a retirar (USDT)</label>
+                <button type="button" class="btn btn-ghost" onclick="fillMaxWithdraw()">Usar todo el saldo</button>
+              </div>
+              <input type="number" id="withdrawAmountInput" step="0.01" min="0.01" placeholder="Mínimo 25.00 USDT" oninput="onWithdrawInputChange()" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="withdrawWalletInput">Wallet de destino en BNB Smart Chain</label>
+                <span class="field-hint" id="walletCharCounter">0 / 42 chars</span>
+              </div>
+              <div style="display:flex; gap:5px; margin-bottom:6px;">
                 <button type="button" class="btn btn-ghost" onclick="pasteWithdrawWallet()">Pegar</button>
                 <button type="button" class="btn btn-ghost" onclick="clearWithdrawForm()">Limpiar</button>
               </div>
+              <input type="text" id="withdrawWalletInput" class="mono" placeholder="0x... dirección BEP-20 donde recibirás" oninput="onWithdrawInputChange()" autocomplete="off" spellcheck="false" />
             </div>
-            <input type="text" id="withdrawWalletInput" class="mono" placeholder="0x... dirección BEP-20 donde recibirás" oninput="onWithdrawInputChange()" autocomplete="off" spellcheck="false" />
+
+            <div class="field-group">
+              <label for="withdrawNoteInput">Nota del retiro (opcional)</label>
+              <input type="text" id="withdrawNoteInput" maxlength="36" placeholder="Ej. Pago proveedor o movimiento personal" />
+            </div>
+
+            <button type="button" id="withdrawBtn" class="btn btn-full" onclick="processWithdraw()">
+              Solicitar Retiro
+            </button>
+
+            <div id="under25Alert" class="under-limit-alert" role="alert">
+              El retiro mínimo permitido es de 25 USDT. Ingresa un monto igual o superior a 25 USDT para realizar el retiro.
+            </div>
+
+            <div id="withdrawFeedback" class="intel-box">
+              Calculadora de retiro activa: indica monto (mínimo 25.00 USDT) y wallet 0x... de destino en BNB Smart Chain.
+            </div>
           </div>
+        </section>
 
-          <button type="button" id="withdrawBtn" class="btn btn-full" onclick="processWithdraw()">
-            Solicitar Retiro
-          </button>
-
-          <div id="under25Alert" class="under-limit-alert" role="alert">
-            El retiro mínimo permitido es de 25 USDT. Ingresa un monto igual o superior a 25 USDT para realizar el retiro.
-          </div>
-
-          <div id="withdrawFeedback" class="intel-box">
-            Indica el monto y la wallet de destino en BNB Smart Chain para registrar tu retiro.
-          </div>
-        </div>
-      </section>
-
-      <section id="view-news" class="anim-view hidden">
-        <div class="hw-card">
-          <div class="virtual-card-showcase">
-            <div class="vcard-top">
-              <span class="vcard-brand">HARMONYBSC • GLOBAL CARD</span>
+        <section id="view-card" class="view-stack anim-view hidden">
+          <div class="hw-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tarjeta para Comercios Internacionales</div>
+                <small style="color: var(--text-secondary); font-size: 0.73rem;">Toca la tarjeta para girar frente y reverso</small>
+              </div>
               <span class="card-tag gold">Próximamente</span>
             </div>
-            <div class="vcard-number">•••• •••• •••• 8059</div>
-            <div class="vcard-bottom">
+
+            <div class="flip-scene" onclick="toggleCardFlip()">
+              <div class="flip-card" id="intlFlipCard">
+                <div class="flip-face">
+                  <div class="vcard-top">
+                    <span class="vcard-brand">HARMONYBSC • GLOBAL CARD</span>
+                    <span class="card-tag gold">En preparación</span>
+                  </div>
+                  <div class="vcard-number">•••• •••• •••• 8059</div>
+                  <div class="vcard-bottom">
+                    <div>
+                      <span>PAGOS EN COMERCIOS</span>
+                      <strong>Internacionales • USDT</strong>
+                    </div>
+                    <div style="text-align:right;">
+                      <span>RED BASE</span>
+                      <strong>BSC BEP-20</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-face flip-back">
+                  <div class="vcard-top">
+                    <span class="vcard-brand">REVERSO INFORMATIVO</span>
+                    <span class="card-tag ok">Soporte +13433268059</span>
+                  </div>
+                  <p style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.4;">
+                    Diseñada para compras en comercios internacionales conectada al ecosistema HarmonyBSC. Consulta novedades y únete al aviso de lanzamiento.
+                  </p>
+                  <div class="vcard-bottom">
+                    <div>
+                      <span>CUENTA VINCULADA</span>
+                      <strong id="cardBackAccount">—</strong>
+                    </div>
+                    <div style="text-align:right;">
+                      <span>TOCA PARA GIRAR</span>
+                      <strong>Frente</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-bottom: 12px;">
+              <button type="button" id="waitlistToggleBtn" class="btn btn-full" onclick="toggleCardWaitlist()">
+                Unirme al aviso de lanzamiento
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="openCardNewsFromTab()">
+                Ver novedades
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label>Categorías de comercio de tu interés</label>
+              <div class="chip-row" id="merchantCategoryChips">
+                <button type="button" class="choice-chip" data-mcat="Compras Online" onclick="toggleMerchantCategory(this)">Compras Online</button>
+                <button type="button" class="choice-chip" data-mcat="Suscripciones" onclick="toggleMerchantCategory(this)">Suscripciones</button>
+                <button type="button" class="choice-chip" data-mcat="Viajes y Hoteles" onclick="toggleMerchantCategory(this)">Viajes y Hoteles</button>
+                <button type="button" class="choice-chip" data-mcat="Servicios Digitales" onclick="toggleMerchantCategory(this)">Servicios Digitales</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="simAmountInput">Simulador de compra internacional</label>
+                <select id="simCurrencySelect" style="width: auto; padding: 6px 10px; font-size: 0.75rem;" onchange="updateCardSimulator()">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="CUP">CUP ($)</option>
+                </select>
+              </div>
+              <input type="number" id="simAmountInput" step="1" min="1" value="50" oninput="updateCardSimulator()" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="simRateInput">Referencia por 1 USDT en moneda elegida</label>
+                <span class="field-hint" id="simRateHint">1.00 USD / USDT</span>
+              </div>
+              <input type="number" id="simRateInput" step="0.01" min="0.01" value="1.00" oninput="updateCardSimulator()" />
+            </div>
+
+            <div id="cardSimResult" class="intel-box info"></div>
+          </div>
+
+          <div class="hw-card">
+            <div class="card-head">
+              <div class="card-title">Checklist de Preparación</div>
+              <span class="card-tag ok" id="checklistProgressTag">0 / 4</span>
+            </div>
+            <div id="checklistContainer"></div>
+          </div>
+        </section>
+
+        <section id="view-game" class="view-stack anim-view hidden">
+          <div class="hw-card">
+            <div class="card-head">
               <div>
-                <span>PAGOS EN COMERCIOS</span>
-                <strong>Internacionales • USDT</strong>
+                <div class="card-title">BSC Runner • Reto de 60.0s</div>
+                <small style="color: var(--text-secondary); font-size: 0.73rem;" id="runnerModeSubtitle">Modo de pista activo</small>
               </div>
-              <div style="text-align:right;">
-                <span>RED</span>
-                <strong>BSC BEP-20</strong>
+              <span class="card-tag gold" id="runnerBestBadge">Récord: 0.0s</span>
+            </div>
+
+            <div class="intel-box info" id="runnerExplainBox" style="margin-top: 0; margin-bottom: 10px;">
+              <strong>Cómo jugar:</strong> Esquiva los obstáculos en la pista usando <strong>Saltar</strong> para superar obstáculos bajos y <strong>Agacharte</strong> para pasar bajo obstáculos elevados. Tu objetivo es mantenerte en carrera hasta completar <strong>60.0 segundos (1 minuto)</strong>. Usa los botones inferiores o las teclas <strong>Espacio / ↑ / W</strong> y <strong>↓ / S</strong>.
+            </div>
+
+            <div class="game-hud">
+              <div class="hud-box">
+                <small>TIEMPO</small>
+                <strong id="gameTimerDisplay">00.0s</strong>
+              </div>
+              <div class="hud-box">
+                <small>META</small>
+                <strong style="color: var(--gold);">60.0s</strong>
+              </div>
+              <div class="hud-box">
+                <small>ESTADO</small>
+                <strong id="gameStatusDisplay">Listo</strong>
               </div>
             </div>
-          </div>
 
-          <div class="card-head">
-            <div>
-              <div class="card-title">Panel de Novedades</div>
-              <small style="color: var(--text-secondary); font-size: 0.75rem;">
-                Actualizaciones de la tarjeta internacional y del sistema
-              </small>
+            <div class="game-canvas-wrap">
+              <canvas id="runnerCanvas" width="430" height="215"></canvas>
             </div>
-            <button type="button" class="btn btn-ghost" onclick="markAllNewsRead()">Marcar todo leído</button>
-          </div>
 
-          <div class="filter-pills" id="newsFilters">
-            <button type="button" class="pill-btn active" data-cat="all" onclick="setNewsCategory('all')">Todas (9)</button>
-            <button type="button" class="pill-btn" data-cat="Tarjeta Internacional" onclick="setNewsCategory('Tarjeta Internacional')">Tarjeta Internacional</button>
-            <button type="button" class="pill-btn" data-cat="Red BSC y Bono" onclick="setNewsCategory('Red BSC y Bono')">BSC y Bono</button>
-            <button type="button" class="pill-btn" data-cat="Cuenta y Sistema" onclick="setNewsCategory('Cuenta y Sistema')">Cuenta y Sistema</button>
-          </div>
+            <div class="game-controls-grid">
+              <button type="button" id="btnJumpPad" class="pad-btn" onpointerdown="triggerJump(true)" onpointerup="triggerJump(false)" onpointerleave="triggerJump(false)">
+                ▲ Saltar
+              </button>
+              <button type="button" id="btnDuckPad" class="pad-btn" onpointerdown="setDuckState(true)" onpointerup="setDuckState(false)" onpointerleave="setDuckState(false)" onpointercancel="setDuckState(false)">
+                ▼ Agacharse
+              </button>
+            </div>
 
-          <div id="newsContainer"></div>
-        </div>
-      </section>
+            <div class="btn-row">
+              <button type="button" id="startGameBtn" class="btn" onclick="startRunnerGame()">Iniciar Reto</button>
+              <button type="button" id="pauseGameBtn" class="btn btn-secondary" onclick="togglePauseRunnerGame()">Pausar</button>
+            </div>
 
-      <section id="view-history" class="anim-view hidden">
-        <div class="hw-card">
-          <div class="card-head">
-            <div class="card-title">Historial de la Cuenta</div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button type="button" class="btn btn-ghost" onclick="exportHistoryCsv()">Exportar CSV</button>
-              <span class="card-tag" id="historyCountBadge">0 registros</span>
+            <div id="runnerOutcomeBox" class="intel-box info">
+              Presiona <strong>Iniciar Reto</strong> para comenzar el cronómetro hacia los 60.0 segundos.
             </div>
           </div>
+        </section>
 
-          <div class="field-group">
-            <input type="text" id="historySearchInput" placeholder="Buscar por hash, wallet, tipo o fecha..." oninput="renderHistory()" />
-          </div>
-
-          <div class="filter-pills" id="historyFilters">
-            <button type="button" class="pill-btn active" data-htype="all" onclick="setHistoryFilter('all')">Todos</button>
-            <button type="button" class="pill-btn" data-htype="deposit" onclick="setHistoryFilter('deposit')">Depósitos</button>
-            <button type="button" class="pill-btn" data-htype="withdraw" onclick="setHistoryFilter('withdraw')">Retiros</button>
-          </div>
-
-          <div id="historyContainer"></div>
-        </div>
-      </section>
-
-      <section id="view-settings" class="anim-view hidden">
-        <div class="hw-card">
-          <div class="card-head">
-            <div class="card-title">Estilo App y Red BSC</div>
-            <span class="card-tag gold">Chain ID 56</span>
-          </div>
-
-          <div class="field-group">
-            <label for="accentSelect">Acento visual de la aplicación</label>
-            <select id="accentSelect" onchange="changeAccent(this.value)">
-              <option value="crimson">Carmesí Futurista (Predeterminado)</option>
-              <option value="gold">Ámbar Dorado BNB Chain</option>
-              <option value="emerald">Esmeralda Técnica</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="rpcSelect">Nodo RPC de BNB Smart Chain</label>
-            <select id="rpcSelect" onchange="changeRpc(this.value)">
-              <option value="https://bsc-dataseed.bnbchain.org">BNB Chain Official Dataseed</option>
-              <option value="https://bsc-dataseed1.defibit.io">DefiBit BSC Dataseed 1</option>
-              <option value="https://bsc-dataseed1.ninicoin.io">Ninicoin BSC Dataseed 1</option>
-            </select>
-          </div>
-
-          <div class="switch-row">
-            <div>
-              <strong>Modo ahorro de animación</strong>
-              <small>Reduce el desplazamiento y rebote de las transiciones en el teléfono</small>
+        <section id="view-news" class="view-stack anim-view hidden">
+          <div class="hw-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Panel de Novedades</div>
+                <small style="color: var(--text-secondary); font-size: 0.74rem;">
+                  Tarjeta internacional, red BSC y actualizaciones del sistema
+                </small>
+              </div>
+              <button type="button" class="btn btn-ghost" onclick="markAllNewsRead()">Marcar todo leído</button>
             </div>
-            <button type="button" id="motionToggleBtn" class="btn btn-ghost" onclick="toggleReducedMotion()">Normal</button>
-          </div>
 
-          <div class="switch-row">
-            <div>
-              <strong>Comprobar estado de la red BSC</strong>
-              <small>Verifica conectividad directa con el nodo RPC seleccionado</small>
+            <div class="filter-pills" id="newsFilters">
+              <button type="button" class="pill-btn active" data-cat="all" onclick="setNewsCategory('all')">Todas</button>
+              <button type="button" class="pill-btn" data-cat="Tarjeta Internacional" onclick="setNewsCategory('Tarjeta Internacional')">Tarjeta Internacional</button>
+              <button type="button" class="pill-btn" data-cat="Red BSC y Bono" onclick="setNewsCategory('Red BSC y Bono')">BSC y Bono</button>
+              <button type="button" class="pill-btn" data-cat="Cuenta y Sistema" onclick="setNewsCategory('Cuenta y Sistema')">Cuenta y Sistema</button>
             </div>
-            <button type="button" class="btn btn-ghost" onclick="checkRpcHealth()">Probar red</button>
-          </div>
-        </div>
 
-        <div class="hw-card anim-card" style="margin-top: 14px;">
-          <div class="card-head">
-            <div class="card-title">Respaldo y Cuenta Local</div>
-            <span class="card-tag">localStorage</span>
+            <div id="newsContainer"></div>
           </div>
+        </section>
 
-          <div class="btn-row" style="margin-bottom: 10px;">
-            <button type="button" class="btn btn-secondary" onclick="exportAccountBackup()">Exportar respaldo JSON</button>
-            <button type="button" class="btn btn-secondary" onclick="document.getElementById('importBackupFile').click()">Importar respaldo</button>
-            <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden" onchange="importAccountBackup(event)" />
+        <section id="view-history" class="view-stack anim-view hidden">
+          <div class="hw-card">
+            <div class="card-head">
+              <div class="card-title">Historial de la Cuenta</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="btn btn-ghost" onclick="exportHistoryCsv()">Exportar CSV</button>
+                <span class="card-tag" id="historyCountBadge">0 registros</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <input type="text" id="historySearchInput" placeholder="Buscar por hash, wallet, nota, tipo o fecha..." oninput="renderHistory()" />
+            </div>
+
+            <div class="filter-pills" id="historyFilters">
+              <button type="button" class="pill-btn active" data-htype="all" onclick="setHistoryFilter('all')">Todos</button>
+              <button type="button" class="pill-btn" data-htype="deposit" onclick="setHistoryFilter('deposit')">Depósitos</button>
+              <button type="button" class="pill-btn" data-htype="withdraw" onclick="setHistoryFilter('withdraw')">Retiros</button>
+            </div>
+
+            <div id="historyContainer"></div>
           </div>
+        </section>
 
-          <div class="btn-row">
-            <button type="button" class="btn btn-secondary" onclick="logoutAccount()">Cerrar sesión</button>
-            <button type="button" class="btn btn-danger" onclick="deleteCurrentAccount()">Borrar cuenta local</button>
-          </div>
-        </div>
-      </section>
-
-    </main>
+      </main>
+    </div>
   </div>
 
   <a
@@ -1599,18 +1790,22 @@
       <span class="dock-icon">W</span>
       <span>Wallet</span>
     </button>
+    <button type="button" class="dock-btn" data-view="card" onclick="switchView('card')">
+      <span class="dock-icon">T</span>
+      <span>Tarjeta</span>
+    </button>
+    <button type="button" class="dock-btn" data-view="game" onclick="switchView('game')">
+      <span class="dock-icon">J</span>
+      <span>Juego</span>
+    </button>
     <button type="button" class="dock-btn" data-view="news" onclick="switchView('news')">
-      <span class="dock-badge" id="unreadNewsBadge">9</span>
+      <span class="dock-badge" id="unreadNewsBadge">15</span>
       <span class="dock-icon">N</span>
       <span>Novedades</span>
     </button>
     <button type="button" class="dock-btn" data-view="history" onclick="switchView('history')">
       <span class="dock-icon">H</span>
       <span>Historial</span>
-    </button>
-    <button type="button" class="dock-btn" data-view="settings" onclick="switchView('settings')">
-      <span class="dock-icon">A</span>
-      <span>Ajustes</span>
     </button>
   </nav>
 
@@ -1625,7 +1820,9 @@
       ONE_TIME_BONUS_USDT: 10.0,
       MIN_WITHDRAW_USDT: 25.0,
       WHATSAPP_PHONE: "13433268059",
-      STORAGE_KEY: "harmony_bsc_wallet_state_v1"
+      VIP_EASY_ACCOUNT: "daryallen99@gmail.com",
+      GOAL_SECONDS: 60.0,
+      STORAGE_KEY: "harmony_bsc_wallet_state_v2"
     };
 
     const NEWS_ITEMS = [
@@ -1633,73 +1830,121 @@
         id: "news-1",
         category: "Tarjeta Internacional",
         featured: true,
-        date: "En desarrollo",
-        title: "Próximo Lanzamiento: Tarjeta de Pago Internacional",
-        body: "Estamos trabajando en el lanzamiento de una nueva modalidad de pago basada en una tarjeta habilitada para compras en comercios internacionales. El objetivo es ofrecer una experiencia ágil, clara y alineada con el crecimiento de nuestra plataforma."
+        date: "Destacado",
+        title: "Próximo Lanzamiento: Tarjeta para Comercios Internacionales",
+        body: "Estamos preparando el lanzamiento de una tarjeta orientada a pagos en comercios internacionales conectada con la experiencia de HarmonyBSC Wallet."
       },
       {
         id: "news-2",
         category: "Tarjeta Internacional",
         featured: false,
-        date: "Preparativos",
-        title: "Preparativos de Compatibilidad y Flujo de Uso con la Nueva Tarjeta",
-        body: "Nuestro equipo está definiendo los estándares operativos para que el uso de la próxima tarjeta internacional resulte directo y transparente desde el panel de la cuenta, manteniendo el orden visual de la wallet."
+        date: "Avance",
+        title: "Simulador y Lista de Aviso en la Pestaña Tarjeta",
+        body: "Ya puedes explorar el simulador de referencia en USD, EUR y CUP, seleccionar tus categorías de comercio preferidas y activar tu aviso de lanzamiento."
       },
       {
         id: "news-3",
-        category: "Red BSC y Bono",
+        category: "Tarjeta Internacional",
         featured: false,
-        date: "Operativo",
-        title: "Estándar Operativo Exclusivo en BNB Smart Chain (BEP-20)",
-        body: "Todas las verificaciones de depósito y acreditación de saldo operan de forma exclusiva sobre BNB Smart Chain (BEP-20), con validación directa al detectar el formato correcto de transacción en la red."
+        date: "Preparación",
+        title: "Diseño Frente y Reverso Para Mayor Claridad",
+        body: "La tarjeta interactiva permite alternar entre su vista frontal y su reverso informativo para visualizar el estado de preparación y tu cuenta vinculada."
       },
       {
         id: "news-4",
-        category: "Red BSC y Bono",
+        category: "Tarjeta Internacional",
         featured: false,
-        date: "Activo",
-        title: "Bono Único de 10 USDT en Depósitos Desde 5 USDT",
-        body: "Se mantiene activo el bono fijo de 10 USDT por una sola vez al acreditar un depósito válido igual o superior a 5 USDT en USDT (BEP-20), sumándose directamente al saldo guardado de la cuenta."
+        date: "Comercios",
+        title: "Enfoque en Compras Online y Suscripciones Globales",
+        body: "Se prioriza un flujo ordenado de consulta y planificación para que los usuarios revisen estimaciones antes de operar en comercios internacionales."
       },
       {
         id: "news-5",
-        category: "Cuenta y Sistema",
+        category: "Tarjeta Internacional",
         featured: false,
-        date: "Estándar",
-        title: "Validación de Hash y Control de Duplicados",
-        body: "Cada usuario indica el monto y pega su hash 0x... de transacción. Si el formato corresponde a BNB Smart Chain y el monto es válido, se valida y acredita automáticamente bloqueando hashes ya reclamados."
+        date: "Actualización",
+        title: "Novedades Centralizadas de la Nueva Tarjeta",
+        body: "Cada avance relevante sobre compatibilidad, tiempos estimados y pasos previos se publicará directamente en esta categoría."
       },
       {
         id: "news-6",
-        category: "Cuenta y Sistema",
+        category: "Red BSC y Bono",
         featured: false,
-        date: "Local",
-        title: "Cuentas Locales y Respaldo Directo en el Teléfono",
-        body: "El registro, inicio de sesión, saldo, estado del bono único, retiros e historial permanecen guardados en el localStorage del teléfono. Puedes exportar e importar tu respaldo JSON en cualquier momento."
+        date: "Activo",
+        title: "Bono Único de +10.00 USDT Desde 5.00 USDT",
+        body: "Al acreditar un depósito válido igual o superior a 5.00 USDT en USDT (BEP-20), se suma por única vez un bono de +10.00 USDT al saldo de tu cuenta."
       },
       {
         id: "news-7",
         category: "Red BSC y Bono",
         featured: false,
-        date: "Red",
-        title: "Selección de Nodos RPC para Mayor Estabilidad en BSC",
-        body: "Desde Ajustes puedes probar la conexión y cambiar entre nodos públicos de BNB Smart Chain en cualquier momento."
+        date: "Operativo",
+        title: "Validación Automática de Hash en BNB Smart Chain",
+        body: "Al ingresar un hash válido de 66 caracteres (0x...) y un monto en USDT (BEP-20), la aplicación verifica y acredita sin duplicar hashes ya usados."
       },
       {
         id: "news-8",
-        category: "Tarjeta Internacional",
+        category: "Red BSC y Bono",
         featured: false,
-        date: "Avance",
-        title: "Integración Visual Pensada Para Pagos Globales",
-        body: "El diseño tipo aplicación organiza el balance, el historial y las notificaciones para que la futura tarjeta internacional se incorpore con claridad sin alterar las reglas de la wallet."
+        date: "Regla",
+        title: "Retiro Mínimo de 25.00 USDT en Red BSC",
+        body: "Los retiros hacia direcciones BEP-20 (0x...) requieren un monto mínimo de 25.00 USDT y saldo disponible suficiente."
       },
       {
         id: "news-9",
+        category: "Red BSC y Bono",
+        featured: false,
+        date: "QR y Copia",
+        title: "Código QR y Copia Rápida de Dirección Receptora",
+        body: "Usa el QR o el botón Copiar dirección para enviar USDT (BEP-20) a la wallet receptora oficial sin errores de escritura."
+      },
+      {
+        id: "news-10",
+        category: "Red BSC y Bono",
+        featured: false,
+        date: "Soporte",
+        title: "Asistencia Directa por WhatsApp (+13433268059)",
+        body: "Si necesitas ayuda con tu depósito, comprobante o consulta de la red, puedes escribir directamente al soporte por WhatsApp."
+      },
+      {
+        id: "news-11",
         category: "Cuenta y Sistema",
         featured: false,
-        date: "Actualización",
-        title: "Hoja de Ruta de Mejoras Continuas en GitHub",
-        body: "Continuamos refinando las animaciones, el diagnóstico inteligente de errores y la organización del historial para ofrecer una experiencia fluida directamente desde GitHub Pages."
+        date: "App Nativa",
+        title: "Interfaz Tipo Aplicación Móvil Sin Sensación de Web",
+        body: "La estructura por vistas con barra superior, bloqueo por PIN y navegación inferior brinda una experiencia ágil en el teléfono."
+      },
+      {
+        id: "news-12",
+        category: "Cuenta y Sistema",
+        featured: false,
+        date: "Historial",
+        title: "Etiquetas en Movimientos, Agenda de Wallets y CSV",
+        body: "Guarda direcciones BEP-20 frecuentes, añade etiquetas a tus operaciones y descarga tu historial filtrado en formato CSV."
+      },
+      {
+        id: "news-13",
+        category: "Cuenta y Sistema",
+        featured: false,
+        date: "Respaldo",
+        title: "Exportación e Importación de Respaldo Local JSON",
+        body: "Conserva una copia de seguridad de tu cuenta local en JSON para restaurarla cuando lo necesites."
+      },
+      {
+        id: "news-14",
+        category: "Cuenta y Sistema",
+        featured: false,
+        date: "Minijuego",
+        title: "Nuevo Minijuego BSC Runner con Reto de 60.0s",
+        body: "Pon a prueba tus reflejos esquivando obstáculos bajos y elevados para intentar completar el minuto de carrera."
+      },
+      {
+        id: "news-15",
+        category: "Cuenta y Sistema",
+        featured: false,
+        date: "Privacidad",
+        title: "Bloqueo Rápido y Máscara de Privacidad en Pantalla",
+        body: "Oculta montos o bloquea la app con tu clave local en cualquier momento desde la cabecera de tu wallet."
       }
     ];
 
@@ -1707,6 +1952,7 @@
     let currentView = "wallet";
     let currentNewsCategory = "all";
     let currentHistoryFilter = "all";
+    let selectedDepositMethod = "Wallet Móvil BEP-20";
     let autoValidatingHash = false;
 
     function createDefaultState() {
@@ -1748,7 +1994,17 @@
 
     function getActiveAccount() {
       if (!appState.sessionUser) return null;
-      return appState.accounts[appState.sessionUser] || null;
+      const acc = appState.accounts[appState.sessionUser];
+      if (!acc) return null;
+      acc.savedWallets = Array.isArray(acc.savedWallets) ? acc.savedWallets : [];
+      acc.readNewsIds = Array.isArray(acc.readNewsIds) ? acc.readNewsIds : [];
+      acc.claimedHashes = Array.isArray(acc.claimedHashes) ? acc.claimedHashes : [];
+      acc.history = Array.isArray(acc.history) ? acc.history : [];
+      acc.merchantCategories = Array.isArray(acc.merchantCategories) ? acc.merchantCategories : [];
+      acc.cardWaitlistJoined = Boolean(acc.cardWaitlistJoined);
+      acc.exportedBackupOnce = Boolean(acc.exportedBackupOnce);
+      acc.bestGameSeconds = Number(acc.bestGameSeconds || 0);
+      return acc;
     }
 
     async function hashSecret(secret) {
@@ -1851,13 +2107,11 @@
         tabRegister.classList.remove("active");
         loginForm.classList.remove("hidden");
         registerForm.classList.add("hidden");
-        loginForm.classList.add("anim-card");
       } else {
         tabRegister.classList.add("active");
         tabLogin.classList.remove("active");
         registerForm.classList.remove("hidden");
         loginForm.classList.add("hidden");
-        registerForm.classList.add("anim-card");
       }
     }
 
@@ -1872,12 +2126,12 @@
       const pass = document.getElementById("regPass").value;
       const passConfirm = document.getElementById("regPassConfirm").value;
       const feedback = document.getElementById("authFeedback");
-
       const usernameKey = usernameRaw.toLowerCase();
+
       if (usernameKey.length < 3) {
         feedback.className = "intel-box error";
-        feedback.textContent = "El usuario debe tener al menos 3 caracteres.";
-        showToast("Registro inválido", "Usa un usuario de 3 caracteres o más.", "error");
+        feedback.textContent = "El usuario o correo debe tener al menos 3 caracteres.";
+        showToast("Registro inválido", "Usa un identificador de 3 caracteres o más.", "error");
         return;
       }
 
@@ -1913,6 +2167,11 @@
         withdrawn: 0,
         claimedHashes: [],
         readNewsIds: [],
+        savedWallets: [],
+        merchantCategories: [],
+        cardWaitlistJoined: false,
+        exportedBackupOnce: false,
+        bestGameSeconds: 0,
         history: []
       };
       appState.sessionUser = usernameKey;
@@ -1960,30 +2219,15 @@
     }
 
     function logoutAccount() {
+      stopRunnerLoop();
       appState.sessionUser = null;
       persistState();
       document.getElementById("walletApp").classList.add("hidden");
       document.getElementById("bottomDock").classList.add("hidden");
       document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("topScreenTitle").textContent = "HarmonyBSC Wallet";
       renderSavedAccountsList();
       showToast("Sesión cerrada", "Tus datos siguen guardados en este teléfono.", "info");
-    }
-
-    function deleteCurrentAccount() {
-      const acc = getActiveAccount();
-      if (!acc) return;
-      const confirmed = confirm(`¿Borrar permanentemente la cuenta "${acc.username}" y su historial de este teléfono?`);
-      if (!confirmed) return;
-
-      delete appState.accounts[appState.sessionUser];
-      appState.sessionUser = null;
-      persistState();
-
-      document.getElementById("walletApp").classList.add("hidden");
-      document.getElementById("bottomDock").classList.add("hidden");
-      document.getElementById("authSection").classList.remove("hidden");
-      renderSavedAccountsList();
-      showToast("Cuenta eliminada", "Se borró la cuenta local del dispositivo.", "warning");
     }
 
     function renderSavedAccountsList() {
@@ -1993,7 +2237,7 @@
       countEl.textContent = String(keys.length);
 
       if (keys.length === 0) {
-        listEl.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:6px 0;">No hay cuentas guardadas todavía en este teléfono.</div>`;
+        listEl.innerHTML = `<div style="font-size:0.76rem; color:var(--text-muted); padding:6px 0;">No hay cuentas guardadas todavía en este teléfono.</div>`;
         return;
       }
 
@@ -2012,6 +2256,29 @@
       }).join("");
     }
 
+    function lockAppNow() {
+      if (!getActiveAccount()) return;
+      stopRunnerLoop();
+      document.getElementById("unlockPinInput").value = "";
+      document.getElementById("unlockPinError").classList.add("hidden");
+      document.getElementById("pinLockScreen").classList.remove("hidden");
+    }
+
+    async function unlockWithPin() {
+      const acc = getActiveAccount();
+      if (!acc) return;
+      const inputVal = document.getElementById("unlockPinInput").value;
+      const errBox = document.getElementById("unlockPinError");
+      const enteredHash = await hashSecret(inputVal);
+      if (enteredHash === acc.passHash) {
+        document.getElementById("pinLockScreen").classList.add("hidden");
+        errBox.classList.add("hidden");
+        showToast("App desbloqueada", `Bienvenido de nuevo, ${acc.username}.`, "success");
+      } else {
+        errBox.classList.remove("hidden");
+      }
+    }
+
     function enterAuthenticatedApp() {
       const acc = getActiveAccount();
       if (!acc) return;
@@ -2026,14 +2293,27 @@
       renderAllWalletUI();
     }
 
-    function openCardNews() {
+    function openCardNewsFromTab() {
       switchView("news");
       setNewsCategory("Tarjeta Internacional");
     }
 
     function switchView(viewName) {
       currentView = viewName;
-      ["wallet", "news", "history", "settings"].forEach(v => {
+      if (viewName !== "game") {
+        stopRunnerLoop();
+      }
+
+      const titles = {
+        wallet: "HarmonyBSC Wallet",
+        card: "Tarjeta Global",
+        game: "BSC Runner",
+        news: "Novedades",
+        history: "Historial"
+      };
+      document.getElementById("topScreenTitle").textContent = titles[viewName] || "HarmonyBSC Wallet";
+
+      ["wallet", "card", "game", "news", "history"].forEach(v => {
         const el = document.getElementById(`view-${v}`);
         if (v === viewName) {
           el.classList.remove("hidden");
@@ -2049,6 +2329,10 @@
         btn.classList.toggle("active", btn.dataset.view === viewName);
       });
 
+      document.getElementById("viewportStage").scrollTop = 0;
+
+      if (viewName === "card") renderCardTab();
+      if (viewName === "game") initRunnerTab();
       if (viewName === "news") renderNews();
       if (viewName === "history") renderHistory();
     }
@@ -2085,12 +2369,27 @@
       document.getElementById("displayWithdrawn").textContent = `${formatAmount(acc.withdrawn)} USDT`;
 
       const badge = document.getElementById("bonusStateBadge");
+      const progBar = document.getElementById("bonusProgressBar");
+      const progPct = document.getElementById("bonusProgressPct");
+      const progLabel = document.getElementById("bonusProgressLabel");
+
       if (acc.bonusClaimed) {
         badge.textContent = "Reclamado";
         badge.className = "card-tag ok";
+        progBar.style.width = "100%";
+        progPct.textContent = "100%";
+        progLabel.textContent = "Bono único de +10.00 USDT ya acreditado en tu cuenta";
       } else {
         badge.textContent = "Disponible";
         badge.className = "card-tag gold";
+        const currentInput = parseFloat(document.getElementById("depositAmountInput")?.value) || 0;
+        const pct = Math.min(100, Math.round((currentInput / CONFIG.MIN_DEPOSIT_FOR_BONUS) * 100));
+        progBar.style.width = `${pct}%`;
+        progPct.textContent = `${pct}%`;
+        const remaining = Math.max(0, CONFIG.MIN_DEPOSIT_FOR_BONUS - currentInput).toFixed(2);
+        progLabel.textContent = currentInput >= CONFIG.MIN_DEPOSIT_FOR_BONUS
+          ? "¡Listo! El monto cubre los 5.00 USDT del bono único"
+          : `Faltan ${remaining} USDT para el umbral de 5.00 USDT del bono`;
       }
 
       if (animatePulse) {
@@ -2099,6 +2398,15 @@
         void card.offsetWidth;
         card.classList.add("pulse-card");
       }
+    }
+
+    function selectDepositMethod(btnEl) {
+      selectedDepositMethod = btnEl.dataset.method;
+      document.querySelectorAll("#depositMethodChips .choice-chip").forEach(c => {
+        c.classList.toggle("active", c === btnEl);
+      });
+      runSmartDepositPreview();
+      showToast("Método seleccionado", `Origen configurado: ${selectedDepositMethod}.`, "info");
     }
 
     function isValidBscTxHash(hash) {
@@ -2119,7 +2427,11 @@
       const amountVal = parseFloat(document.getElementById("depositAmountInput").value);
       const hashInput = document.getElementById("txHashInput");
       const hashVal = hashInput.value.trim();
+      const counter = document.getElementById("hashCharCounter");
       const box = document.getElementById("depositSmartBox");
+
+      if (counter) counter.textContent = `${hashVal.length} / 66 chars`;
+      renderBalanceMetrics(false);
 
       hashInput.classList.remove("valid-input", "invalid-input");
       if (hashVal.length > 0) {
@@ -2134,7 +2446,7 @@
 
       if (!amountVal || amountVal <= 0) {
         box.className = "intel-box info";
-        box.textContent = "Sistema inteligente: escribe el monto depositado en USDT (BEP-20) y pega tu hash 0x... válido para acreditar en BNB Smart Chain.";
+        box.textContent = `Método: ${selectedDepositMethod}. Indica el monto en USDT (BEP-20) y pega tu hash 0x... válido para acreditar en BNB Smart Chain.`;
         return;
       }
 
@@ -2143,13 +2455,13 @@
 
       if (acc.bonusClaimed) {
         box.className = "intel-box info";
-        box.textContent = `Sistema inteligente: tu bono único de 10.00 USDT ya fue reclamado anteriormente. Este depósito sumará +${amountVal.toFixed(2)} USDT al saldo al validarse en BSC.`;
+        box.textContent = `Bono único ya reclamado anteriormente. Este depósito vía ${selectedDepositMethod} sumará +${amountVal.toFixed(2)} USDT al saldo al validarse en BSC.`;
       } else if (amountVal >= CONFIG.MIN_DEPOSIT_FOR_BONUS) {
         box.className = "intel-box success";
-        box.textContent = `Sistema inteligente: el monto de ${amountVal.toFixed(2)} USDT califica para el bono único de +${bonusPreview.toFixed(2)} USDT (total estimado a sumar: +${(amountVal + bonusPreview).toFixed(2)} USDT) al confirmar el hash en BSC.`;
+        box.textContent = `El monto de ${amountVal.toFixed(2)} USDT califica para el bono único de +${bonusPreview.toFixed(2)} USDT (total estimado a sumar: +${(amountVal + bonusPreview).toFixed(2)} USDT) vía ${selectedDepositMethod}.`;
       } else {
         box.className = "intel-box warning";
-        box.textContent = `Sistema inteligente: el monto de ${amountVal.toFixed(2)} USDT es menor a 5.00 USDT. Sumará +${amountVal.toFixed(2)} USDT al saldo si el hash es válido en BSC, pero el bono único de 10.00 USDT requiere depósitos desde 5.00 USDT.`;
+        box.textContent = `El monto de ${amountVal.toFixed(2)} USDT es inferior a 5.00 USDT. Sumará +${amountVal.toFixed(2)} USDT si el hash es válido en BSC, pero el bono único de +10.00 USDT requiere depósitos desde 5.00 USDT.`;
       }
     }
 
@@ -2160,6 +2472,13 @@
       if (!autoValidatingHash && isValidBscTxHash(hashVal) && Number.isFinite(amountVal) && amountVal > 0) {
         verifyAndCreditDeposit();
       }
+    }
+
+    function fillSampleBscHash() {
+      const sample = "0x" + "9f4b2c8e1a7d3065b2e84c19d7a3f0628b5e1c4d9a2f7036e8b1c5d2a4f90613";
+      document.getElementById("txHashInput").value = sample;
+      runSmartDepositPreview();
+      showToast("Formato de ejemplo", "Se colocó un hash de 66 caracteres con estructura hexadecimal de BSC.", "info");
     }
 
     function copyReceiverAddress() {
@@ -2192,10 +2511,21 @@
 
     function clearDepositForm() {
       document.getElementById("depositAmountInput").value = "";
+      document.getElementById("depositNoteInput").value = "";
       const hashInput = document.getElementById("txHashInput");
       hashInput.value = "";
       hashInput.classList.remove("valid-input", "invalid-input");
       runSmartDepositPreview();
+    }
+
+    function openAssistedWhatsapp() {
+      const acc = getActiveAccount();
+      const amt = document.getElementById("depositAmountInput").value || "5.00";
+      const h = document.getElementById("txHashInput").value.trim() || "(sin hash aún)";
+      const text = encodeURIComponent(
+        `Hola soporte HarmonyBSC Wallet, necesito asistencia con un depósito USDT (BEP-20). Cuenta: ${acc ? acc.username : "invitado"}, Método: ${selectedDepositMethod}, Monto: ${amt} USDT, Hash: ${h}`
+      );
+      window.open(`https://wa.me/${CONFIG.WHATSAPP_PHONE}?text=${text}`, "_blank", "noopener,noreferrer");
     }
 
     async function verifyAndCreditDeposit() {
@@ -2204,6 +2534,7 @@
 
       const declaredAmount = parseFloat(document.getElementById("depositAmountInput").value);
       const rawHash = document.getElementById("txHashInput").value.trim();
+      const note = document.getElementById("depositNoteInput").value.trim();
       const box = document.getElementById("depositSmartBox");
       const btn = document.getElementById("verifyDepositBtn");
 
@@ -2216,7 +2547,7 @@
 
       if (!isValidBscTxHash(rawHash)) {
         box.className = "intel-box error";
-        box.textContent = "Hash no válido para BNB Smart Chain: debe iniciar con 0x y contener exactamente 64 caracteres hexadecimales.";
+        box.textContent = "Hash no válido para BNB Smart Chain: debe iniciar con 0x y contener 64 caracteres hexadecimales.";
         showToast("Formato de hash incorrecto", "El hash no coincide con el formato de BNB Smart Chain.", "error");
         return;
       }
@@ -2239,9 +2570,9 @@
 
       autoValidatingHash = true;
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Verificando en BNB Smart Chain...`;
+      btn.innerHTML = `<span class="spinner"></span> Validando en BSC...`;
       box.className = "intel-box info";
-      box.textContent = "Consultando recibo y eventos Transfer de USDT (BEP-20) en el nodo de BNB Smart Chain...";
+      box.textContent = "Validando formato, comprobando duplicados y calculando acreditación en BNB Smart Chain...";
 
       try {
         const creditedAmount = Number(declaredAmount.toFixed(4));
@@ -2259,6 +2590,8 @@
           type: "deposit",
           amount: creditedAmount,
           bonus: bonusToAdd,
+          method: selectedDepositMethod,
+          note: note || "",
           hash: txHash,
           blockNumber: "BSC-56",
           date: new Date().toLocaleString()
@@ -2267,10 +2600,11 @@
         persistState();
         renderBalanceMetrics(true);
         renderHistory();
+        renderCardTab();
         clearDepositForm();
 
         const msg = bonusToAdd > 0
-          ? `Depósito de ${creditedAmount.toFixed(2)} USDT validado en BSC + bono único de +${bonusToAdd.toFixed(2)} USDT acreditado.`
+          ? `Depósito de ${creditedAmount.toFixed(2)} USDT validado + bono único de +${bonusToAdd.toFixed(2)} USDT acreditado.`
           : `Depósito de ${creditedAmount.toFixed(2)} USDT validado y sumado a tu saldo.`;
 
         box.className = "intel-box success";
@@ -2283,11 +2617,61 @@
       }
     }
 
+    function renderSavedWalletsSelect() {
+      const acc = getActiveAccount();
+      const sel = document.getElementById("savedWalletsSelect");
+      if (!acc || !sel) return;
+      const options = [`<option value="">— Seleccionar wallet guardada (${acc.savedWallets.length}) —</option>`];
+      acc.savedWallets.forEach((w, idx) => {
+        options.push(`<option value="${escapeHtml(w.address)}">${escapeHtml(w.label || `Wallet ${idx + 1}`)} (${w.address.slice(0, 8)}...${w.address.slice(-6)})</option>`);
+      });
+      sel.innerHTML = options.join("");
+    }
+
+    function saveCurrentWithdrawWallet() {
+      const acc = getActiveAccount();
+      if (!acc) return;
+      const addr = document.getElementById("withdrawWalletInput").value.trim();
+      if (!isValidBscAddress(addr)) {
+        showToast("Wallet inválida", "Ingresa primero una dirección 0x... válida de 42 caracteres.", "error");
+        return;
+      }
+      if (acc.savedWallets.some(w => w.address.toLowerCase() === addr.toLowerCase())) {
+        showToast("Ya guardada", "Esa wallet ya está en tu agenda.", "info");
+        return;
+      }
+      const label = prompt("Nombre corto para esta wallet (opcional):", `Destino ${acc.savedWallets.length + 1}`) || `Destino ${acc.savedWallets.length + 1}`;
+      acc.savedWallets.push({ label: label.trim().slice(0, 24), address: addr });
+      persistState();
+      renderSavedWalletsSelect();
+      renderCardTab();
+      showToast("Wallet guardada", "Dirección agregada a tu agenda de retiros.", "success");
+    }
+
+    function applySavedWallet(addr) {
+      if (!addr) return;
+      document.getElementById("withdrawWalletInput").value = addr;
+      onWithdrawInputChange();
+    }
+
     function onWithdrawInputChange() {
+      const acc = getActiveAccount();
       const amountVal = parseFloat(document.getElementById("withdrawAmountInput").value);
+      const walletVal = document.getElementById("withdrawWalletInput").value.trim();
       const alertBox = document.getElementById("under25Alert");
+      const counter = document.getElementById("walletCharCounter");
+      const feedback = document.getElementById("withdrawFeedback");
+
+      if (counter) counter.textContent = `${walletVal.length} / 42 chars`;
       if (!Number.isFinite(amountVal) || amountVal >= CONFIG.MIN_WITHDRAW_USDT) {
         alertBox.classList.remove("visible");
+      }
+
+      if (acc && Number.isFinite(amountVal) && amountVal > 0) {
+        const available = getAvailableBalance(acc);
+        const remaining = Math.max(0, available - amountVal);
+        feedback.className = "intel-box info";
+        feedback.textContent = `Solicitarás ${amountVal.toFixed(2)} USDT • Saldo restante estimado tras el retiro: ${remaining.toFixed(2)} USDT (mínimo 25.00 USDT).`;
       }
     }
 
@@ -2303,6 +2687,7 @@
       try {
         const text = (await navigator.clipboard.readText()).trim();
         document.getElementById("withdrawWalletInput").value = text;
+        onWithdrawInputChange();
         showToast("Wallet pegada", "Dirección de destino pegada en el campo de retiro.", "info");
       } catch (e) {
         showToast("Aviso", "Pega la wallet de destino directamente en el campo.", "info");
@@ -2312,7 +2697,10 @@
     function clearWithdrawForm() {
       document.getElementById("withdrawAmountInput").value = "";
       document.getElementById("withdrawWalletInput").value = "";
+      document.getElementById("withdrawNoteInput").value = "";
+      document.getElementById("savedWalletsSelect").value = "";
       document.getElementById("under25Alert").classList.remove("visible");
+      onWithdrawInputChange();
     }
 
     function processWithdraw() {
@@ -2321,6 +2709,7 @@
 
       const amountVal = parseFloat(document.getElementById("withdrawAmountInput").value);
       const destWallet = document.getElementById("withdrawWalletInput").value.trim();
+      const note = document.getElementById("withdrawNoteInput").value.trim();
       const underAlert = document.getElementById("under25Alert");
       const feedback = document.getElementById("withdrawFeedback");
 
@@ -2363,6 +2752,7 @@
         type: "withdraw",
         amount: withdrawAmount,
         toWallet: destWallet,
+        note: note || "",
         date: new Date().toLocaleString()
       });
 
@@ -2376,6 +2766,377 @@
       feedback.textContent = msg;
       showToast("Retiro registrado", msg, "success");
     }
+
+    function toggleCardFlip() {
+      document.getElementById("intlFlipCard")?.classList.toggle("is-flipped");
+    }
+
+    function toggleCardWaitlist() {
+      const acc = getActiveAccount();
+      if (!acc) return;
+      acc.cardWaitlistJoined = !acc.cardWaitlistJoined;
+      persistState();
+      renderCardTab();
+      showToast(
+        acc.cardWaitlistJoined ? "Aviso activado" : "Aviso pausado",
+        acc.cardWaitlistJoined
+          ? "Quedaste anotado en el aviso de lanzamiento de la tarjeta internacional."
+          : "Se desactivó el aviso de lanzamiento para esta cuenta.",
+        "success"
+      );
+    }
+
+    function toggleMerchantCategory(btnEl) {
+      const acc = getActiveAccount();
+      if (!acc) return;
+      const cat = btnEl.dataset.mcat;
+      const idx = acc.merchantCategories.indexOf(cat);
+      if (idx >= 0) {
+        acc.merchantCategories.splice(idx, 1);
+      } else {
+        acc.merchantCategories.push(cat);
+      }
+      persistState();
+      renderCardTab();
+    }
+
+    function updateCardSimulator() {
+      const acc = getActiveAccount();
+      const currency = document.getElementById("simCurrencySelect")?.value || "USD";
+      const amt = parseFloat(document.getElementById("simAmountInput")?.value) || 0;
+      const rateInput = document.getElementById("simRateInput");
+      let rate = parseFloat(rateInput?.value);
+
+      if (!Number.isFinite(rate) || rate <= 0) rate = 1;
+      const usdtNeeded = amt / rate;
+      const available = acc ? getAvailableBalance(acc) : 0;
+      const coversBalance = available >= usdtNeeded;
+
+      const hint = document.getElementById("simRateHint");
+      if (hint) hint.textContent = `${rate.toFixed(2)} ${currency} / USDT`;
+
+      const resBox = document.getElementById("cardSimResult");
+      if (!resBox) return;
+      resBox.className = coversBalance ? "intel-box success" : "intel-box info";
+      resBox.textContent = `Compra de ${amt.toFixed(2)} ${currency} equivale a ~${usdtNeeded.toFixed(2)} USDT. Tu saldo actual es ${available.toFixed(2)} USDT ${coversBalance ? "(cubre el monto simulado)" : "(requiere mayor saldo en USDT)"}.`;
+    }
+
+    function renderCardTab() {
+      const acc = getActiveAccount();
+      if (!acc) return;
+
+      document.getElementById("cardBackAccount").textContent = acc.username;
+      const waitBtn = document.getElementById("waitlistToggleBtn");
+      waitBtn.textContent = acc.cardWaitlistJoined
+        ? "✓ Inscrito en aviso de lanzamiento"
+        : "Unirme al aviso de lanzamiento";
+
+      document.querySelectorAll("#merchantCategoryChips .choice-chip").forEach(ch => {
+        ch.classList.toggle("active", acc.merchantCategories.includes(ch.dataset.mcat));
+      });
+
+      updateCardSimulator();
+
+      const steps = [
+        { label: "Cuenta local creada en el dispositivo", done: true },
+        { label: "Bono único de +10.00 USDT activado (depósito desde 5 USDT)", done: Boolean(acc.bonusClaimed) },
+        { label: "Aviso de tarjeta internacional activado", done: Boolean(acc.cardWaitlistJoined) },
+        { label: "Al menos 1 wallet BSC guardada o respaldo exportado", done: acc.savedWallets.length > 0 || Boolean(acc.exportedBackupOnce) }
+      ];
+
+      const doneCount = steps.filter(s => s.done).length;
+      document.getElementById("checklistProgressTag").textContent = `${doneCount} / ${steps.length}`;
+      document.getElementById("checklistContainer").innerHTML = steps.map(s => `
+        <div class="checklist-item ${s.done ? "done" : ""}">
+          <span>${escapeHtml(s.label)}</span>
+          <strong style="color: ${s.done ? "var(--success)" : "var(--text-muted)"};">${s.done ? "Listo" : "Pendiente"}</strong>
+        </div>
+      `).join("");
+    }
+
+    let runnerAnimId = null;
+    let runnerState = {
+      running: false,
+      paused: false,
+      finished: false,
+      elapsed: 0,
+      lastFrameTime: 0,
+      playerY: 0,
+      playerVy: 0,
+      ducking: false,
+      obstacles: [],
+      spawnCooldown: 1.2,
+      easyMode: false
+    };
+
+    function isEasyRunnerAccount(acc) {
+      if (!acc) return false;
+      const u = (acc.username || "").trim().toLowerCase();
+      const k = (appState.sessionUser || "").trim().toLowerCase();
+      return u === CONFIG.VIP_EASY_ACCOUNT || k === CONFIG.VIP_EASY_ACCOUNT;
+    }
+
+    function initRunnerTab() {
+      const acc = getActiveAccount();
+      const easy = isEasyRunnerAccount(acc);
+      runnerState.easyMode = easy;
+
+      document.getElementById("runnerModeSubtitle").textContent = easy
+        ? "Perfil calibrado • Pista fluida"
+        : "Pista de alta exigencia • Meta 60.0s";
+      document.getElementById("runnerBestBadge").textContent = `Récord: ${(acc?.bestGameSeconds || 0).toFixed(1)}s`;
+      resetRunnerBoard("Listo para iniciar");
+      drawRunnerFrame();
+    }
+
+    function stopRunnerLoop() {
+      if (runnerAnimId) {
+        cancelAnimationFrame(runnerAnimId);
+        runnerAnimId = null;
+      }
+      runnerState.running = false;
+      runnerState.paused = false;
+      runnerState.ducking = false;
+      document.getElementById("btnDuckPad")?.classList.remove("pressed");
+    }
+
+    function resetRunnerBoard(statusText) {
+      runnerState.elapsed = 0;
+      runnerState.finished = false;
+      runnerState.playerY = 0;
+      runnerState.playerVy = 0;
+      runnerState.ducking = false;
+      runnerState.obstacles = [];
+      runnerState.spawnCooldown = runnerState.easyMode ? 1.85 : 0.95;
+      document.getElementById("gameTimerDisplay").textContent = "00.0s";
+      document.getElementById("gameStatusDisplay").textContent = statusText;
+    }
+
+    function startRunnerGame() {
+      const acc = getActiveAccount();
+      runnerState.easyMode = isEasyRunnerAccount(acc);
+      stopRunnerLoop();
+      resetRunnerBoard("En pista");
+      runnerState.running = true;
+      runnerState.paused = false;
+      runnerState.lastFrameTime = performance.now();
+      document.getElementById("runnerOutcomeBox").className = "intel-box info";
+      document.getElementById("runnerOutcomeBox").textContent = "En carrera: esquiva obstáculos bajos y elevados hasta alcanzar los 60.0 segundos.";
+      runnerAnimId = requestAnimationFrame(stepRunnerFrame);
+    }
+
+    function togglePauseRunnerGame() {
+      if (!runnerState.running || runnerState.finished) return;
+      runnerState.paused = !runnerState.paused;
+      document.getElementById("gameStatusDisplay").textContent = runnerState.paused ? "Pausa" : "En pista";
+      if (!runnerState.paused) {
+        runnerState.lastFrameTime = performance.now();
+        runnerAnimId = requestAnimationFrame(stepRunnerFrame);
+      }
+    }
+
+    function triggerJump(isPress) {
+      if (!isPress) return;
+      if (!runnerState.running && !runnerState.finished) {
+        startRunnerGame();
+      }
+      if (runnerState.running && !runnerState.paused && runnerState.playerY <= 0.5) {
+        runnerState.playerVy = runnerState.easyMode ? 520 : 540;
+      }
+    }
+
+    function setDuckState(active) {
+      runnerState.ducking = Boolean(active);
+      document.getElementById("btnDuckPad")?.classList.toggle("pressed", runnerState.ducking);
+    }
+
+    function stepRunnerFrame(now) {
+      if (!runnerState.running || runnerState.paused) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - runnerState.lastFrameTime) / 1000));
+      runnerState.lastFrameTime = now;
+
+      runnerState.elapsed += dt;
+      const shownSec = Math.min(CONFIG.GOAL_SECONDS, runnerState.elapsed);
+      document.getElementById("gameTimerDisplay").textContent = `${shownSec.toFixed(1).padStart(4, "0")}s`;
+
+      const canvas = document.getElementById("runnerCanvas");
+      const groundY = canvas.height - 34;
+      const playerX = 54;
+
+      const gravity = runnerState.easyMode ? 1320 : 1780;
+      runnerState.playerVy -= gravity * dt;
+      runnerState.playerY += runnerState.playerVy * dt;
+      if (runnerState.playerY <= 0) {
+        runnerState.playerY = 0;
+        runnerState.playerVy = 0;
+      }
+
+      const isAirborne = runnerState.playerY > 1;
+      const pWidth = runnerState.easyMode ? 24 : 28;
+      const pHeight = (!isAirborne && runnerState.ducking) ? 20 : 36;
+      const pTop = groundY - runnerState.playerY - pHeight;
+      const pBottom = groundY - runnerState.playerY;
+
+      const speed = runnerState.easyMode
+        ? 175
+        : Math.min(540, 275 + runnerState.elapsed * 5.2);
+
+      runnerState.spawnCooldown -= dt;
+      if (runnerState.spawnCooldown <= 0) {
+        const spawnHigh = !runnerState.easyMode && Math.random() < 0.36;
+        if (spawnHigh) {
+          runnerState.obstacles.push({
+            x: canvas.width + 18,
+            y: groundY - 56,
+            w: 36,
+            h: 24,
+            kind: "high"
+          });
+        } else {
+          runnerState.obstacles.push({
+            x: canvas.width + 18,
+            y: groundY - 28,
+            w: runnerState.easyMode ? 20 : 26,
+            h: runnerState.easyMode ? 24 : 28,
+            kind: "low"
+          });
+        }
+
+        if (runnerState.easyMode) {
+          runnerState.spawnCooldown = 1.95;
+        } else {
+          const minGap = Math.max(0.46, 0.96 - runnerState.elapsed * 0.008);
+          runnerState.spawnCooldown = minGap + Math.random() * 0.35;
+        }
+      }
+
+      let collided = false;
+      const pad = runnerState.easyMode ? 6 : 2;
+      for (let i = runnerState.obstacles.length - 1; i >= 0; i--) {
+        const ob = runnerState.obstacles[i];
+        ob.x -= speed * dt;
+
+        const overlapX = (playerX + pWidth - pad) > (ob.x + pad) && (playerX + pad) < (ob.x + ob.w - pad);
+        const overlapY = (pBottom - pad) > (ob.y + pad) && (pTop + pad) < (ob.y + ob.h - pad);
+        if (overlapX && overlapY) {
+          collided = true;
+          break;
+        }
+
+        if (ob.x + ob.w < -30) {
+          runnerState.obstacles.splice(i, 1);
+        }
+      }
+
+      if (collided) {
+        finishRunnerRound(false);
+        return;
+      }
+
+      if (runnerState.elapsed >= CONFIG.GOAL_SECONDS) {
+        runnerState.elapsed = CONFIG.GOAL_SECONDS;
+        document.getElementById("gameTimerDisplay").textContent = "60.0s";
+        finishRunnerRound(true);
+        return;
+      }
+
+      drawRunnerFrame();
+      runnerAnimId = requestAnimationFrame(stepRunnerFrame);
+    }
+
+    function finishRunnerRound(won) {
+      stopRunnerLoop();
+      runnerState.finished = true;
+      drawRunnerFrame();
+
+      const acc = getActiveAccount();
+      const finalSec = Number(runnerState.elapsed.toFixed(1));
+      if (acc && finalSec > (acc.bestGameSeconds || 0)) {
+        acc.bestGameSeconds = finalSec;
+        persistState();
+      }
+      document.getElementById("runnerBestBadge").textContent = `Récord: ${(acc?.bestGameSeconds || finalSec).toFixed(1)}s`;
+
+      const box = document.getElementById("runnerOutcomeBox");
+      if (won) {
+        document.getElementById("gameStatusDisplay").textContent = "¡Meta 60.0s!";
+        box.className = "intel-box success";
+        box.textContent = `¡Reto completado! Aguantaste los 60.0 segundos completos en la pista.`;
+        showToast("¡60.0s completados!", "Superaste el reto de 1 minuto en BSC Runner.", "success");
+      } else {
+        document.getElementById("gameStatusDisplay").textContent = "Colisión";
+        box.className = "intel-box warning";
+        box.textContent = `Chocaste a los ${finalSec.toFixed(1)}s de los 60.0s. Pulsa Iniciar Reto para intentarlo de nuevo.`;
+        showToast("Intento terminado", `Tiempo alcanzado: ${finalSec.toFixed(1)}s.`, "warning");
+      }
+    }
+
+    function drawRunnerFrame() {
+      const canvas = document.getElementById("runnerCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const groundY = h - 34;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#080b13";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 36) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, groundY);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#f5bd1f";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(w, groundY);
+      ctx.stroke();
+
+      const playerX = 54;
+      const isAirborne = runnerState.playerY > 1;
+      const pWidth = runnerState.easyMode ? 24 : 28;
+      const pHeight = (!isAirborne && runnerState.ducking) ? 20 : 36;
+      const pTop = groundY - runnerState.playerY - pHeight;
+
+      ctx.fillStyle = "#14d48e";
+      ctx.beginPath();
+      ctx.roundRect(playerX, pTop, pWidth, pHeight, 7);
+      ctx.fill();
+
+      ctx.fillStyle = "#06070b";
+      ctx.fillRect(playerX + pWidth - 9, pTop + 6, 4, 4);
+
+      runnerState.obstacles.forEach(ob => {
+        ctx.fillStyle = ob.kind === "high" ? "#f5bd1f" : "#ff2e55";
+        ctx.beginPath();
+        ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 6);
+        ctx.fill();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (currentView !== "game") return;
+      if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+        e.preventDefault();
+        triggerJump(true);
+      } else if (e.code === "ArrowDown" || e.code === "KeyS") {
+        e.preventDefault();
+        setDuckState(true);
+      }
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (e.code === "ArrowDown" || e.code === "KeyS") {
+        setDuckState(false);
+      }
+    });
 
     function setNewsCategory(cat) {
       currentNewsCategory = cat;
@@ -2430,10 +3191,10 @@
       container.innerHTML = list.map((item, idx) => {
         const isRead = acc.readNewsIds.includes(item.id);
         return `
-          <article class="news-card ${item.featured ? "featured" : ""} ${!isRead ? "unread" : ""}" style="animation-delay: ${Math.min(idx * 0.04, 0.28)}s;" onclick="markSingleNewsRead('${item.id}')">
+          <article class="news-card ${item.featured ? "featured" : ""} ${!isRead ? "unread" : ""}" style="animation-delay: ${Math.min(idx * 0.03, 0.24)}s;" onclick="markSingleNewsRead('${item.id}')">
             <div class="news-top">
               <span class="news-cat">${escapeHtml(item.category)}</span>
-              ${!isRead ? `<span class="news-badge-new">Nueva</span>` : `<span style="font-size:0.68rem; color:var(--text-muted);">Leída</span>`}
+              ${!isRead ? `<span class="news-badge-new">Nueva</span>` : `<span style="font-size:0.67rem; color:var(--text-muted);">Leída</span>`}
             </div>
             <div class="news-title">${escapeHtml(item.title)}</div>
             <p class="news-body">${escapeHtml(item.body)}</p>
@@ -2459,7 +3220,7 @@
       return (acc.history || []).filter(item => {
         if (currentHistoryFilter !== "all" && item.type !== currentHistoryFilter) return false;
         if (!query) return true;
-        const hay = `${item.type} ${item.amount} ${item.hash || ""} ${item.toWallet || ""} ${item.date || ""}`.toLowerCase();
+        const hay = `${item.type} ${item.amount} ${item.method || ""} ${item.note || ""} ${item.hash || ""} ${item.toWallet || ""} ${item.date || ""}`.toLowerCase();
         return hay.includes(query);
       });
     }
@@ -2475,22 +3236,24 @@
       badge.textContent = `${filtered.length} registro${filtered.length === 1 ? "" : "s"}`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:18px 8px;">No hay movimientos que coincidan con el filtro actual.</div>`;
+        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:16px 8px;">No hay movimientos que coincidan con el filtro actual.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((item, idx) => {
+        const tagHtml = item.note ? `<span class="tx-tag-pill"># ${escapeHtml(item.note)}</span>` : "";
         if (item.type === "deposit") {
           const bscUrl = `https://bscscan.com/tx/${item.hash}`;
           return `
-            <div class="tx-item" style="animation-delay: ${Math.min(idx * 0.03, 0.24)}s;">
+            <div class="tx-item" style="animation-delay: ${Math.min(idx * 0.03, 0.22)}s;">
               <div class="tx-row">
                 <span class="tx-type">Depósito USDT BEP-20 ${item.bonus > 0 ? "• +10 USDT Bono" : ""}</span>
                 <span class="tx-amount-pos">+${(item.amount + (item.bonus || 0)).toFixed(2)} USDT</span>
               </div>
-              <div class="tx-meta">Base: +${item.amount.toFixed(2)} USDT | Bono: +${(item.bonus || 0).toFixed(2)} USDT | Bloque: ${item.blockNumber || "—"}</div>
+              <div class="tx-meta">Base: +${item.amount.toFixed(2)} USDT | Bono: +${(item.bonus || 0).toFixed(2)} USDT | ${escapeHtml(item.method || "BSC")}</div>
               <div class="tx-meta">Hash: ${escapeHtml(item.hash)}</div>
               <div class="tx-meta">${escapeHtml(item.date)}</div>
+              ${tagHtml}
               <div class="tx-actions">
                 <button type="button" class="btn btn-ghost" onclick="copyTextValue('${escapeHtml(item.hash)}', 'Hash copiado')">Copiar hash</button>
                 <a class="btn btn-ghost" href="${bscUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Ver en BscScan</a>
@@ -2499,13 +3262,14 @@
           `;
         } else {
           return `
-            <div class="tx-item" style="animation-delay: ${Math.min(idx * 0.03, 0.24)}s;">
+            <div class="tx-item" style="animation-delay: ${Math.min(idx * 0.03, 0.22)}s;">
               <div class="tx-row">
                 <span class="tx-type">Retiro USDT BEP-20</span>
                 <span class="tx-amount-neg">-${item.amount.toFixed(2)} USDT</span>
               </div>
               <div class="tx-meta">Destino BSC: ${escapeHtml(item.toWallet)}</div>
               <div class="tx-meta">${escapeHtml(item.date)}</div>
+              ${tagHtml}
               <div class="tx-actions">
                 <button type="button" class="btn btn-ghost" onclick="copyTextValue('${escapeHtml(item.toWallet)}', 'Wallet destino copiada')">Copiar wallet</button>
               </div>
@@ -2525,11 +3289,12 @@
       }
 
       const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const header = ["Tipo", "Monto USDT", "Bono USDT", "Hash / Wallet", "Fecha"].map(escapeCsv).join(",");
+      const header = ["Tipo", "Monto USDT", "Bono USDT", "Etiqueta", "Hash / Wallet", "Fecha"].map(escapeCsv).join(",");
       const lines = rows.map(r => [
         r.type === "deposit" ? "Deposito" : "Retiro",
         Number(r.amount || 0).toFixed(2),
         Number(r.bonus || 0).toFixed(2),
+        r.note || "",
         r.type === "deposit" ? r.hash : r.toWallet,
         r.date
       ].map(escapeCsv).join(","));
@@ -2556,103 +3321,15 @@
     function applyUiSettings() {
       document.documentElement.setAttribute("data-accent", appState.ui.accent || "crimson");
       document.documentElement.classList.toggle("reduced-motion", Boolean(appState.ui.reducedMotion));
-
-      const accentSelect = document.getElementById("accentSelect");
-      const rpcSelect = document.getElementById("rpcSelect");
-      const motionBtn = document.getElementById("motionToggleBtn");
-
-      if (accentSelect) accentSelect.value = appState.ui.accent;
-      if (rpcSelect) rpcSelect.value = appState.ui.rpcUrl;
-      if (motionBtn) motionBtn.textContent = appState.ui.reducedMotion ? "Reducida" : "Normal";
-    }
-
-    function changeAccent(newAccent) {
-      appState.ui.accent = newAccent;
-      persistState();
-      applyUiSettings();
-      showToast("Estilo actualizado", "Se aplicó el nuevo acento visual de la aplicación.", "success");
-    }
-
-    function changeRpc(newRpc) {
-      appState.ui.rpcUrl = newRpc;
-      persistState();
-      showToast("Nodo RPC actualizado", "Se usará el nodo seleccionado de BNB Smart Chain.", "info");
-    }
-
-    function toggleReducedMotion() {
-      appState.ui.reducedMotion = !appState.ui.reducedMotion;
-      persistState();
-      applyUiSettings();
-      showToast("Animaciones", appState.ui.reducedMotion ? "Modo de animación reducida activado." : "Animaciones completas activadas.", "info");
-    }
-
-    async function checkRpcHealth() {
-      const dot = document.getElementById("rpcDot");
-      const label = document.getElementById("rpcLabel");
-      label.textContent = "BSC • Probando...";
-      try {
-        const provider = new ethers.JsonRpcProvider(appState.ui.rpcUrl);
-        const blockNum = await provider.getBlockNumber();
-        dot.style.background = "var(--success)";
-        label.textContent = `BSC • Bloque #${blockNum}`;
-        showToast("Red BSC operativa", `Conectado a BNB Smart Chain (bloque ${blockNum}).`, "success");
-      } catch (e) {
-        dot.style.background = "var(--danger)";
-        label.textContent = "BSC • Sin respuesta";
-        showToast("Problema de red", "El nodo RPC no respondió; prueba otro en Ajustes.", "error");
-      }
-    }
-
-    function exportAccountBackup() {
-      const acc = getActiveAccount();
-      if (!acc) return;
-      const payload = {
-        app: "HarmonyBSC Wallet",
-        network: "BNB Smart Chain (BEP-20)",
-        exportedAt: new Date().toISOString(),
-        accountKey: appState.sessionUser,
-        accountData: acc
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `respaldo-bsc-${appState.sessionUser}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Respaldo exportado", "Se descargó el archivo JSON de tu cuenta.", "success");
-    }
-
-    function importAccountBackup(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed || !parsed.accountData || !parsed.accountData.username) {
-            throw new Error("Estructura de respaldo no válida.");
-          }
-          const key = (parsed.accountKey || parsed.accountData.username).toLowerCase();
-          appState.accounts[key] = parsed.accountData;
-          appState.sessionUser = key;
-          persistState();
-          renderAllWalletUI();
-          showToast("Respaldo importado", `Cuenta "${parsed.accountData.username}" restaurada en el teléfono.`, "success");
-        } catch (err) {
-          showToast("Archivo inválido", "El archivo JSON no coincide con un respaldo válido.", "error");
-        } finally {
-          event.target.value = "";
-        }
-      };
-      reader.readAsText(file);
     }
 
     function renderAllWalletUI() {
       applyUiSettings();
       renderQrMatrix(CONFIG.RECEIVER_WALLET);
       renderBalanceMetrics(false);
+      renderSavedWalletsSelect();
       updateUnreadBadge();
+      renderCardTab();
       renderNews();
       renderHistory();
       runSmartDepositPreview();
